@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Natal em Forks • Nosso Amor Eterno</title>
+  <title>Natal em Forks • Para a Minha Vampira</title>
 
   <!-- Google Fonts: Cinzel (cinematográfico), Playfair Display (romântico) e Montserrat (limpo/moderno) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -414,7 +414,7 @@
     }
 
     /* ==========================================================================
-       SEÇÃO 1: NARRATIVA ROMÂNTICA (EDWARD, BELLA & O LOBÃO)
+       SEÇÃO 1: NARRATIVA ROMÂNTICA (EDWARD & BELLA + BRILHO DA MINHA VAMPIRA)
        ========================================================================== */
     .story-card {
       background: var(--glass-bg);
@@ -450,9 +450,9 @@
     }
 
     .story-subnote {
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       color: var(--gold-soft);
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
       padding-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -548,7 +548,6 @@
       outline: none;
     }
 
-    /* Alça metálica no topo de cada bola */
     .ornament::before {
       content: "";
       position: absolute;
@@ -561,7 +560,6 @@
       border-radius: 2px 2px 0 0;
     }
 
-    /* Reflexo especular de vidro */
     .ornament::after {
       content: "";
       position: absolute;
@@ -581,7 +579,6 @@
       z-index: 6;
     }
 
-    /* Cores individuais das bolas */
     .orn-burgundy {
       background: radial-gradient(circle at 30% 30%, #c1121f, var(--burgundy) 70%, #450000 100%);
       box-shadow: 0 4px 16px rgba(193, 18, 31, 0.55);
@@ -614,7 +611,6 @@
       box-shadow: 0 4px 16px rgba(255, 77, 109, 0.55);
     }
 
-    /* Estado brilhante após o enfeite ser clicado */
     .ornament.illuminated {
       border-color: #ffffff;
       box-shadow:
@@ -749,7 +745,6 @@
       user-select: none;
     }
 
-    /* Fundo interno do envelope */
     .env-back {
       position: absolute;
       inset: 0;
@@ -760,7 +755,6 @@
       z-index: 1;
     }
 
-    /* Carta interna que desliza para fora ao abrir */
     .env-letter {
       position: absolute;
       left: 5%;
@@ -815,7 +809,6 @@
       margin-bottom: 0;
     }
 
-    /* Bolso frontal do envelope (dobras esquerda, direita e base via clip-path) */
     .env-front {
       position: absolute;
       inset: 0;
@@ -841,7 +834,6 @@
       clip-path: polygon(0 100%, 50% 48%, 100% 100%);
     }
 
-    /* Aba superior com animação 3D real */
     .env-flap {
       position: absolute;
       top: 0;
@@ -864,7 +856,6 @@
       z-index: 1;
     }
 
-    /* Selo dourado no centro do envelope */
     .env-seal {
       position: absolute;
       top: 52%;
@@ -1021,11 +1012,11 @@
       right: 20px;
       bottom: 20px;
       z-index: 800;
-      width: 325px;
+      width: 335px;
       max-width: calc(100vw - 24px);
       padding: 14px 16px;
       border-radius: 18px;
-      background: rgba(11, 19, 43, 0.84);
+      background: rgba(11, 19, 43, 0.86);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(229, 193, 88, 0.35);
@@ -1086,12 +1077,13 @@
     }
 
     .player-mode-badge {
-      font-size: 0.65rem;
-      padding: 2px 7px;
+      font-size: 0.64rem;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(27, 67, 50, 0.7);
-      border: 1px solid rgba(229, 193, 88, 0.3);
+      background: rgba(27, 67, 50, 0.75);
+      border: 1px solid rgba(229, 193, 88, 0.35);
       color: var(--silver);
+      white-space: nowrap;
     }
 
     .player-progress-row {
@@ -1180,12 +1172,10 @@
   <!-- Névoa de Forks -->
   <div class="mist-layer" aria-hidden="true"></div>
 
-  <!-- Silhueta de Pinheiros de Forks em SVG (sem dependência de imagens externas) -->
+  <!-- Silhueta de Pinheiros de Forks em SVG -->
   <div class="forest-backdrop" aria-hidden="true">
     <svg viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Camada distante de pinheiros na neblina -->
       <path fill="#102920" fill-opacity="0.65" d="M0,220 L0,145 L35,95 L60,135 L95,70 L130,135 L165,85 L205,145 L245,60 L290,140 L330,90 L370,150 L415,75 L460,140 L510,55 L555,138 L600,88 L645,148 L690,68 L740,142 L785,82 L830,145 L880,58 L930,140 L975,92 L1020,150 L1070,72 L1115,142 L1165,64 L1215,140 L1260,86 L1305,145 L1355,68 L1405,135 L1440,100 L1440,220 Z" />
-      <!-- Camada frontal mais escura -->
       <path fill="#07130f" d="M0,220 L0,165 L25,130 L48,162 L78,112 L110,168 L148,118 L182,170 L220,105 L260,168 L305,122 L345,175 L390,108 L430,172 L475,115 L520,174 L565,102 L612,172 L658,125 L702,178 L752,110 L798,172 L848,120 L892,174 L942,106 L990,170 L1038,124 L1085,176 L1132,112 L1182,172 L1228,118 L1278,175 L1328,108 L1378,168 L1418,132 L1440,160 L1440,220 Z" />
     </svg>
   </div>
@@ -1200,15 +1190,15 @@
     <div class="welcome-card">
       <div class="wax-seal-icon" aria-hidden="true">♥</div>
       <span class="welcome-tag">Forks, Washington • 25 de Dezembro</span>
-      <h1>Um Natal Para Toda a Eternidade</h1>
+      <h1>Um Natal Para a Minha Vampira</h1>
       <p>
-        “Eu morri todos os dias esperando por você... mas bastou te encontrar para descobrir que mil anos ainda serão pouco ao seu lado.”
+        “Eu esperei por você em meio às nuvens de Forks... até descobrir que você brilha mais que o próprio sol, na pele e no coração.”
       </p>
       <button class="btn-open-gift" id="openGiftBtn" type="button">
         <span>✨</span>
         <span>Abrir Presente de Natal</span>
       </button>
-      <div class="welcome-hint">Recomendado com som ativado • Trilha sonora pronta</div>
+      <div class="welcome-hint">Recomendado com som ativado • Refrão de A Thousand Years</div>
     </div>
   </div>
 
@@ -1220,9 +1210,9 @@
     <!-- HERO -->
     <header class="hero">
       <div class="hero-eyebrow">❄️ Especial de Natal em Forks ❄️</div>
-      <h1 class="hero-title">Mil Anos de Nós Dois</h1>
+      <h1 class="hero-title">Mil Anos Com Você, Minha Vampira</h1>
       <p class="hero-subtitle">
-        Entre a neblina das florestas de pinheiros e o brilho discreto da neve de Natal, existe uma história de amor que nem o tempo, nem o inverno mais frio conseguem apagar.
+        Entre a neblina das florestas de pinheiros e a neve silenciosa de Natal, existe uma certeza que ilumina cada dia meu: você brilha mais que o próprio sol, na pele e no coração.
       </p>
 
       <!-- Botões Interativos de Clima & Brilho -->
@@ -1238,13 +1228,13 @@
       </div>
     </header>
 
-    <!-- NARRATIVA ROMÂNTICA (EDWARD & BELLA + MENÇÃO CARINHOSA AO LOBÃO) -->
+    <!-- NARRATIVA ROMÂNTICA (EDWARD & BELLA + MINHA VAMPIRA) -->
     <section class="story-card" aria-label="Nossa história em Forks">
       <p class="story-quote">
         “Se a nossa história fosse escrita em Forks, nós seríamos exatamente como <strong>Edward e Bella</strong>: um encontro improvável que virou destino, um amor magnético que desafia o relógio e transforma qualquer dia nublado no lugar mais bonito do mundo.”
       </p>
       <p class="story-subnote">
-        🐺 <em>E vale deixar registrado:</em> nem o calor lendário de um <strong>Lobão de La Push</strong> supera o quanto o meu coração aquece só de segurar a sua mão neste Natal.
+        ✨ <em>E existe uma verdade ainda mais bonita sobre você, minha <strong>Vampira</strong>:</em> você brilha mais que o próprio sol — <strong>na pele</strong>, reluzindo como diamante sob a luz, e <strong>no coração</strong>, onde guarda todo o amor que ilumina e aquece a minha vida neste Natal.
       </p>
     </section>
 
@@ -1253,7 +1243,7 @@
       <div class="section-header">
         <h2>A Árvore de Natal de Forks</h2>
         <p>
-          Cada enfeite guarda uma promessa, uma memória ou uma confissão feita especialmente para você. Clique em cada bola para iluminar a nossa árvore.
+          Cada enfeite guarda uma promessa, uma memória ou uma confissão feita especialmente para você, minha Vampira. Clique em cada bola para iluminar a nossa árvore.
         </p>
       </div>
 
@@ -1262,7 +1252,6 @@
       </div>
 
       <div class="tree-wrapper">
-        <!-- SVG da Árvore de Pinheiro com guirlandas e estrela -->
         <svg class="tree-svg" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Árvore de Natal estilizada de Forks">
           <defs>
             <linearGradient id="pineGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1286,30 +1275,20 @@
             </radialGradient>
           </defs>
 
-          <!-- Sombra suave na neve -->
           <ellipse cx="200" cy="492" rx="118" ry="16" fill="rgba(0, 0, 0, 0.45)" />
-          <!-- Monte de neve na base -->
           <ellipse cx="200" cy="488" rx="95" ry="11" fill="rgba(248, 249, 250, 0.22)" />
-
-          <!-- Tronco -->
           <rect x="176" y="425" width="48" height="64" rx="6" fill="url(#trunkGrad)" />
 
-          <!-- Camada inferior do pinheiro -->
           <path d="M200,270 L355,440 Q275,454 200,442 Q125,454 45,440 Z" fill="url(#pineGrad2)" />
-          <!-- Camada intermediária inferior -->
           <path d="M200,195 L328,358 Q265,372 200,360 Q135,372 72,358 Z" fill="url(#pineGrad1)" />
-          <!-- Camada intermediária superior -->
           <path d="M200,128 L296,272 Q248,284 200,274 Q152,284 104,272 Z" fill="url(#pineGrad2)" />
-          <!-- Topo do pinheiro -->
           <path d="M200,70 L262,188 Q232,198 200,190 Q168,198 138,188 Z" fill="url(#pineGrad1)" />
 
-          <!-- Guirlandas douradas delicadas -->
           <path d="M148,176 Q200,206 254,174" fill="none" stroke="#e5c158" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.85" />
           <path d="M114,262 Q200,302 288,260" fill="none" stroke="#f6e2a1" stroke-width="2.6" stroke-dasharray="5 7" opacity="0.82" />
           <path d="M84,346 Q200,394 316,344" fill="none" stroke="#e5c158" stroke-width="2.8" stroke-dasharray="5 7" opacity="0.82" />
           <path d="M58,428 Q200,470 342,426" fill="none" stroke="#dbe7f0" stroke-width="2.4" stroke-dasharray="4 8" opacity="0.7" />
 
-          <!-- Pontos de luzes pisca-pisca na árvore -->
           <circle cx="176" cy="148" r="3" fill="#fff3c4" opacity="0.9" />
           <circle cx="226" cy="164" r="3" fill="#dbe7f0" opacity="0.9" />
           <circle cx="152" cy="235" r="3.2" fill="#e5c158" opacity="0.95" />
@@ -1320,7 +1299,6 @@
           <circle cx="165" cy="402" r="3.2" fill="#ffffff" opacity="0.9" />
           <circle cx="242" cy="408" r="3.2" fill="#fff3c4" opacity="0.95" />
 
-          <!-- Estrela brilhante no topo -->
           <polygon class="tree-star" fill="url(#starGrad)" points="200,26 210,48 234,50 215,65 221,88 200,75 179,88 185,65 166,50 190,48" />
         </svg>
 
@@ -1336,7 +1314,7 @@
 
     <!-- CONTADOR DE ETERNIDADE -->
     <section class="eternity-card" aria-label="Contador de eternidade">
-      <div class="eternity-label">Quanto tempo vou te amar</div>
+      <div class="eternity-label">Quanto tempo vou te amar, minha Vampira</div>
       <h2 class="eternity-headline">Para sempre (e mais um Natal)</h2>
 
       <div class="eternity-grid">
@@ -1378,15 +1356,15 @@
           <div class="env-back"></div>
 
           <div class="env-letter">
-            <h3>Feliz Natal, Meu Amor Eterno</h3>
+            <h3>Feliz Natal, Minha Vampira</h3>
             <p>
               Se eu pudesse escolher qualquer lugar do mundo para passar este inverno, eu escolheria exatamente onde estou: dentro do seu abraço.
             </p>
             <p>
-              Você é a minha Bella em meio à chuva de Forks, o motivo de o meu coração bater mais forte todos os dias e a única pessoa com quem eu quero colecionar todos os Natais da vida.
+              Você é a minha Vampira mais linda, o motivo de o meu coração bater mais forte todos os dias e a única pessoa com quem eu quero colecionar todos os Natais da vida.
             </p>
             <p>
-              Que a nossa história continue brilhando como diamante à luz do sol — intensa, leve, divertida e infinita. Obrigado por ser o melhor presente que eu poderia ganhar.
+              Nunca se esqueça de que você brilha mais que o próprio sol — na pele, como diamantes sob a luz, e no coração, com essa alma incrível que transforma tudo ao seu redor. Obrigado por ser o melhor presente que eu poderia ganhar.
             </p>
             <p class="signature">
               Com todo o meu amor, hoje, amanhã e por mais mil anos. ♥
@@ -1421,13 +1399,14 @@
   </div>
 
   <!-- ========================================================================
-       PLAYER DE MÚSICA FLUTUANTE ("A THOUSAND YEARS")
+       PLAYER DE MÚSICA FLUTUANTE ("A THOUSAND YEARS" — FOCO NO REFRÃO)
        ======================================================================== -->
   <aside class="music-player" aria-label="Player de música A Thousand Years">
     <!--
       ARQUIVO DE ÁUDIO ORIGINAL:
       Coloque o arquivo MP3 da música na mesma pasta deste index.html com o nome exato "a-thousand-years.mp3".
-      Caso o arquivo ainda não esteja presente, o sintetizador Web Audio API abaixo assume automaticamente!
+      Caso o arquivo exista, o player inicia automaticamente no refrão (58s).
+      Caso ainda não exista, o arranjo de piano + cordas em Web Audio API toca o refrão completo em Bb Maior!
     -->
     <audio id="bgMusic" src="a-thousand-years.mp3" preload="metadata" loop></audio>
 
@@ -1440,7 +1419,7 @@
         <div class="player-title">A Thousand Years</div>
         <div class="player-artist">
           <span>Christina Perri</span>
-          <span class="player-mode-badge" id="audioModeBadge">Pronto</span>
+          <span class="player-mode-badge" id="audioModeBadge">Refrão Pronto</span>
         </div>
       </div>
     </div>
@@ -1450,17 +1429,17 @@
       <div class="progress-bar" id="progressBar" role="slider" aria-label="Progresso da música" tabindex="0">
         <div class="progress-fill" id="progressFill"></div>
       </div>
-      <span id="durationLabel">4:45</span>
+      <span id="durationLabel">0:50</span>
     </div>
 
     <div class="player-volume-row">
       <span aria-hidden="true">🔊</span>
-      <input class="volume-slider" id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.65" aria-label="Controle de volume" />
+      <input class="volume-slider" id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Controle de volume" />
     </div>
   </aside>
 
   <!-- ========================================================================
-       JAVASCRIPT COMPLETO (PARTÍCULAS, ÁUDIO + FALLBACK SYNTH, ENFEITES, 3D)
+       JAVASCRIPT COMPLETO (PARTÍCULAS, REFRÃO EM WEB AUDIO API, ENFEITES, 3D)
        ======================================================================== -->
   <script>
     (() => {
@@ -1547,7 +1526,6 @@
         while (snowflakes.length < targetSnowCount) snowflakes.push(createSnowflake(false));
         if (snowflakes.length > targetSnowCount) snowflakes.length = targetSnowCount;
 
-        // Desenha flocos de neve
         for (let i = 0; i < snowflakes.length; i++) {
           const f = snowflakes[i];
           f.drift += 0.015;
@@ -1570,7 +1548,6 @@
           ctx.fill();
         }
 
-        // Desenha partículas de diamante cintilando (discretas por padrão, intensas no modo "Brilho ao Sol")
         const activeDiamonds = isSunlight ? diamonds.length : 14;
         for (let i = 0; i < activeDiamonds; i++) {
           const d = diamonds[i];
@@ -1579,7 +1556,6 @@
           if (alpha > 0.05) {
             drawDiamondStar(d.x, d.y, isSunlight ? d.size * 1.35 : d.size * 0.85, alpha, d.hue);
           }
-          // Reposiciona suavemente quando apaga completamente
           if (Math.sin(d.phase) < -0.98) {
             d.x = Math.random() * width;
             d.y = Math.random() * height;
@@ -1598,7 +1574,6 @@
       initParticles();
       animateAmbient();
 
-      // Controles dos botões mágicos
       const sunlightBtn = document.getElementById('sunlightBtn');
       const snowBtn = document.getElementById('snowBtn');
 
@@ -1620,7 +1595,11 @@
       });
 
       /* ----------------------------------------------------------------------
-         3. PLAYER DE ÁUDIO + FALLBACK SINTETIZADOR WEB AUDIO API ("A THOUSAND YEARS")
+         3. PLAYER DE ÁUDIO + REFRÃO COMPLETO EM WEB AUDIO API (TOM Bb MAIOR)
+            Mantém o timbre suave de piano que você gostou, agora com:
+            - Melodia expressiva do refrão e do clímax em destaque na mão direita
+            - Arpejo clássico em 6/8 na mão esquerda
+            - Cordas cinematográficas suaves (pad) e reverb espacial de piano
          ---------------------------------------------------------------------- */
       const bgMusic = document.getElementById('bgMusic');
       const playPauseBtn = document.getElementById('playPauseBtn');
@@ -1632,9 +1611,14 @@
       const volumeSlider = document.getElementById('volumeSlider');
       const audioModeBadge = document.getElementById('audioModeBadge');
 
+      // Se você adicionar o MP3 original completo (4:45), 58s pula direto para o 1º refrão.
+      // Altere para 0 se quiser tocar o arquivo MP3 desde o início.
+      const MP3_CHORUS_START_SEC = 58;
+
       let isPlaying = false;
       let useSynthFallback = false;
       let mp3Failed = false;
+      let mp3JumpedToChorus = false;
 
       bgMusic.volume = parseFloat(volumeSlider.value);
 
@@ -1649,75 +1633,384 @@
         return `${m}:${s < 10 ? '0' : ''}${s}`;
       }
 
-      /* --- Sintetizador suave em Web Audio API (acordes em 6/8 inspirados em "A Thousand Years") --- */
+      // Tabela de notas musicais em Hz (Tom original: Bb Maior)
+      const N = {
+        Eb2: 77.78,  F2: 87.31,   G2: 98.00,   A2: 110.00,  Bb2: 116.54,
+        C3: 130.81,  D3: 146.83,  Eb3: 155.56, F3: 174.61,  G3: 196.00,  A3: 220.00,  Bb3: 233.08,
+        C4: 261.63,  D4: 293.66,  Eb4: 311.13, F4: 349.23,  G4: 392.00,  A4: 440.00,  Bb4: 466.16,
+        C5: 523.25,  D5: 587.33,  Eb5: 622.25, F5: 698.46,  G5: 783.99
+      };
+
+      /*
+        Partitura estruturada em 20 compassos de 6/8 (12 passos por compasso = 240 passos).
+        Cada passo = 210ms (1 colcheia = 2 passos / 420ms), totalizando ~50,4s por ciclo contínuo:
+        - Compassos  0–7:  Refrão Parte 1 ("I have died every day waiting for you / Darling don't be afraid...")
+        - Compassos  8–15: Refrão Parte 2 / Clímax ("And all along I believed I would find you / Time has brought your heart to me...")
+        - Compassos 16–19: Interlúdio suave de piano cristalino preparando a volta do refrão
+      */
+      const CHORUS_MEASURES = [
+        // ---- REFRÃO PARTE 1 ----
+        {
+          label: 'Refrão • Piano',
+          pad: [[0, [N.Bb2, N.F3, N.D4], 2.7]],
+          arp: [[0, N.Bb2], [2, N.F3], [4, N.Bb3], [6, N.D4], [8, N.F3], [10, N.Bb3]],
+          mel: [
+            [0, N.F4, 0.55, 0.20],  // "I"
+            [2, N.Bb4, 0.55, 0.22], // "have"
+            [4, N.D5, 1.55, 0.28],  // "died"
+            [10, N.D5, 0.55, 0.22]  // "ev-"
+          ]
+        },
+        {
+          label: 'Refrão • Piano',
+          pad: [[6, [N.A2, N.F3, N.C4], 1.5]],
+          arp: [[0, N.Bb2], [2, N.F3], [4, N.Bb3], [6, N.A2], [8, N.F3], [10, N.C4]],
+          mel: [
+            [0, N.C5, 0.55, 0.23],  // "ry"
+            [2, N.Bb4, 1.05, 0.26], // "day"
+            [6, N.A4, 0.52, 0.22],  // "wait-"
+            [8, N.G4, 0.52, 0.21],  // "ing"
+            [10, N.F4, 0.52, 0.21]  // "for"
+          ]
+        },
+        {
+          label: 'Refrão • Piano',
+          pad: [[0, [N.G2, N.D3, N.Bb3], 2.7]],
+          arp: [[0, N.G2], [2, N.D3], [4, N.G3], [6, N.Bb3], [8, N.D3], [10, N.G3]],
+          mel: [
+            [0, N.G4, 1.45, 0.26],  // "you"
+            [6, N.F4, 0.50, 0.20],  // "Dar-"
+            [8, N.G4, 0.50, 0.21],  // "ling"
+            [10, N.Bb4, 0.72, 0.25] // "don't"
+          ]
+        },
+        {
+          label: 'Refrão • Piano',
+          pad: [[0, [N.Eb2, N.Bb2, N.G3], 2.7]],
+          arp: [[0, N.Eb2], [2, N.Bb2], [4, N.Eb3], [6, N.G3], [8, N.Bb3], [10, N.Eb3]],
+          mel: [
+            [0, N.G4, 0.52, 0.22],  // "be"
+            [2, N.F4, 0.52, 0.21],  // "a-"
+            [4, N.G4, 1.10, 0.25],  // "fraid"
+            [8, N.G4, 0.50, 0.21],  // "I"
+            [10, N.Bb4, 0.52, 0.23] // "have"
+          ]
+        },
+        {
+          label: 'Refrão • Piano',
+          pad: [[0, [N.Eb2, N.Bb2, N.G3], 1.4], [6, [N.Bb2, N.F3, N.D4], 1.5]],
+          arp: [[0, N.Eb2], [2, N.Bb2], [4, N.G3], [6, N.Bb2], [8, N.F3], [10, N.D4]],
+          mel: [
+            [0, N.D5, 1.15, 0.29],  // "loved"
+            [4, N.C5, 0.80, 0.25],  // "you"
+            [8, N.Bb4, 0.52, 0.22], // "for"
+            [10, N.C5, 0.52, 0.24]  // "a"
+          ]
+        },
+        {
+          label: 'Refrão • Piano',
+          pad: [[0, [N.Bb2, N.F3, N.D4], 1.4], [6, [N.F2, N.C3, N.A3], 1.6]],
+          arp: [[0, N.Bb2], [2, N.F3], [4, N.D4], [6, N.F2], [8, N.C3], [10, N.A3]],
+          mel: [
+            [0, N.D5, 1.10, 0.29],  // "thou-"
+            [4, N.C5, 0.65, 0.25],  // "sand"
+            [6, N.A4, 1.50, 0.27]   // "years"
+          ]
+        },
+        {
+          label: 'Refrão • Piano',
+          pad: [[0, [N.Eb2, N.Bb2, N.G3], 1.4], [6, [N.F2, N.C3, N.A3], 1.5]],
+          arp: [[0, N.Eb2], [2, N.Bb2], [4, N.G3], [6, N.F2], [8, N.C3], [10, N.A3]],
+          mel: [
+            [0, N.G4, 0.50, 0.22],  // "I'll"
+            [2, N.Bb4, 0.52, 0.24], // "love"
+            [4, N.C5, 0.58, 0.26],  // "you"
+            [6, N.Bb4, 0.50, 0.24], // "for a"
+            [8, N.C5, 0.60, 0.27],  // "thou-"
+            [10, N.A4, 0.58, 0.25]  // "sand"
+          ]
+        },
+        {
+          label: 'Refrão • Piano',
+          pad: [[0, [N.Bb2, N.F3, N.D4], 2.8]],
+          arp: [[0, N.Bb2], [2, N.F3], [4, N.Bb3], [6, N.D4], [8, N.F4], [10, N.D4]],
+          mel: [
+            [0, N.Bb4, 2.40, 0.29], // "more"
+            [0, N.D4, 2.20, 0.12],  // apoio harmônico quente
+            [6, N.F5, 1.20, 0.14]   // brilho cristalino
+          ]
+        },
+
+        // ---- REFRÃO PARTE 2 (CLÍMAX EMOCIONAL) ----
+        {
+          label: 'Clímax • Piano',
+          pad: [[0, [N.Bb2, N.F3, N.D4, N.Bb4], 2.7]],
+          arp: [[0, N.Bb2], [2, N.F3], [4, N.Bb3], [6, N.D4], [8, N.F3], [10, N.Bb3]],
+          mel: [
+            [0, N.D5, 0.52, 0.25],  // "And"
+            [2, N.D5, 0.55, 0.26],  // "all"
+            [4, N.F5, 1.15, 0.31],  // "a-long"
+            [4, N.Bb4, 1.10, 0.13], // dobra emocional
+            [8, N.Eb5, 0.52, 0.26], // "I"
+            [10, N.D5, 0.55, 0.26]  // "be-"
+          ]
+        },
+        {
+          label: 'Clímax • Piano',
+          pad: [[0, [N.A2, N.F3, N.C4], 1.4], [6, [N.G2, N.D3, N.Bb3], 1.6]],
+          arp: [[0, N.A2], [2, N.F3], [4, N.C4], [6, N.G2], [8, N.D3], [10, N.Bb3]],
+          mel: [
+            [0, N.C5, 1.00, 0.28],  // "lieved"
+            [4, N.A4, 0.52, 0.22],  // "I would"
+            [6, N.D5, 0.68, 0.28],  // "find"
+            [8, N.Bb4, 1.35, 0.27]  // "you"
+          ]
+        },
+        {
+          label: 'Clímax • Piano',
+          pad: [[0, [N.Eb2, N.Bb2, N.G3, N.Bb3], 2.7]],
+          arp: [[0, N.Eb2], [2, N.Bb2], [4, N.Eb3], [6, N.G3], [8, N.Bb3], [10, N.G3]],
+          mel: [
+            [0, N.Eb5, 1.05, 0.30], // "Time"
+            [0, N.G4, 1.00, 0.13],  // harmonia
+            [4, N.D5, 0.55, 0.26],  // "has"
+            [6, N.C5, 0.55, 0.25],  // "brought"
+            [8, N.Bb4, 0.55, 0.24], // "your"
+            [10, N.G4, 0.60, 0.23]  // "heart"
+          ]
+        },
+        {
+          label: 'Clímax • Piano',
+          pad: [[0, [N.F2, N.C3, N.Bb3], 1.3], [4, [N.F2, N.C3, N.A3], 1.8]],
+          arp: [[0, N.F2], [2, N.C3], [4, N.F3], [6, N.Bb3], [8, N.A3], [10, N.F3]],
+          mel: [
+            [0, N.Bb4, 0.95, 0.26], // "to" (suspensão)
+            [4, N.A4, 1.35, 0.27],  // "me" (resolução)
+            [10, N.F4, 0.52, 0.22]  // "I"
+          ]
+        },
+        {
+          label: 'Clímax • Piano',
+          pad: [[0, [N.Eb2, N.Bb2, N.G3], 1.4], [6, [N.Bb2, N.F3, N.D4], 1.5]],
+          arp: [[0, N.Eb2], [2, N.Bb2], [4, N.G3], [6, N.Bb2], [8, N.F3], [10, N.D4]],
+          mel: [
+            [0, N.Bb4, 0.50, 0.24], // "have"
+            [2, N.Eb5, 1.05, 0.31], // "loved"
+            [2, N.G4, 1.00, 0.13],
+            [6, N.D5, 0.72, 0.28],  // "you"
+            [8, N.C5, 0.52, 0.25],  // "for"
+            [10, N.Bb4, 0.52, 0.24] // "a"
+          ]
+        },
+        {
+          label: 'Clímax • Piano',
+          pad: [[0, [N.G2, N.D3, N.Bb3], 1.4], [6, [N.F2, N.C3, N.A3], 1.6]],
+          arp: [[0, N.G2], [2, N.D3], [4, N.Bb3], [6, N.F2], [8, N.C3], [10, N.A3]],
+          mel: [
+            [0, N.D5, 1.08, 0.30],  // "thou-"
+            [4, N.C5, 0.65, 0.26],  // "sand"
+            [6, N.A4, 1.50, 0.28]   // "years"
+          ]
+        },
+        {
+          label: 'Clímax • Piano',
+          pad: [[0, [N.Eb2, N.Bb2, N.G3], 1.4], [6, [N.F2, N.C3, N.A3], 1.5]],
+          arp: [[0, N.Eb2], [2, N.Bb2], [4, N.G3], [6, N.F2], [8, N.C3], [10, N.A3]],
+          mel: [
+            [0, N.G4, 0.50, 0.23],  // "I'll"
+            [2, N.Bb4, 0.54, 0.25], // "love"
+            [4, N.Eb5, 0.68, 0.29], // "you"
+            [6, N.D5, 0.52, 0.27],  // "for a"
+            [8, N.C5, 0.65, 0.28],  // "thou-"
+            [10, N.A4, 0.60, 0.26]  // "sand"
+          ]
+        },
+        {
+          label: 'Clímax • Piano',
+          pad: [[0, [N.Bb2, N.F3, N.D4, N.Bb4], 2.9]],
+          arp: [[0, N.Bb2], [2, N.F3], [4, N.Bb3], [6, N.D4], [8, N.F4], [10, N.Bb4]],
+          mel: [
+            [0, N.Bb4, 2.50, 0.30], // "more"
+            [0, N.D5, 2.40, 0.16]
+          ]
+        },
+
+        // ---- INTERLÚDIO CRISTALINO DE PIANO (RESPIRAÇÃO SUAVE ANTES DE REPETIR) ----
+        {
+          label: 'Interlúdio • Piano',
+          pad: [[0, [N.Bb2, N.F3, N.D4], 2.7]],
+          arp: [[0, N.Bb2], [2, N.F3], [4, N.Bb3], [6, N.D4], [8, N.F4], [10, N.D4]],
+          mel: [[0, N.F5, 1.40, 0.19], [6, N.D5, 1.30, 0.18]]
+        },
+        {
+          label: 'Interlúdio • Piano',
+          pad: [[0, [N.G2, N.D3, N.Bb3], 2.7]],
+          arp: [[0, N.G2], [2, N.D3], [4, N.G3], [6, N.Bb3], [8, N.D4], [10, N.Bb3]],
+          mel: [[0, N.D5, 1.40, 0.19], [6, N.Bb4, 1.30, 0.18]]
+        },
+        {
+          label: 'Interlúdio • Piano',
+          pad: [[0, [N.Eb2, N.Bb2, N.G3], 2.7]],
+          arp: [[0, N.Eb2], [2, N.Bb2], [4, N.Eb3], [6, N.G3], [8, N.Bb3], [10, N.G3]],
+          mel: [[0, N.C5, 1.00, 0.19], [4, N.Bb4, 0.70, 0.18], [6, N.G4, 1.30, 0.17]]
+        },
+        {
+          label: 'Interlúdio • Piano',
+          pad: [[0, [N.F2, N.C3, N.A3], 2.7]],
+          arp: [[0, N.F2], [2, N.C3], [4, N.F3], [6, N.A3], [8, N.C4], [10, N.A3]],
+          mel: [[0, N.A4, 1.30, 0.19], [6, N.C5, 1.30, 0.19]]
+        }
+      ];
+
       const SynthEngine = {
         ctx: null,
         masterGain: null,
+        dryGain: null,
+        wetGain: null,
+        reverbNode: null,
         timerId: null,
         stepIndex: 0,
-        elapsedSec: 0,
-        loopDurationSec: 38.4, // 96 passos * 0.4s
-        stepMs: 400,
+        stepsPerMeasure: 12,
+        totalSteps: CHORUS_MEASURES.length * 12,
+        stepMs: 210, // 6/8 romântico (~142 colcheias por minuto)
+        loopDurationSec: (CHORUS_MEASURES.length * 12 * 210) / 1000,
+        activePads: [],
 
-        // Notas em Hz (Bb Maior: Bb, Gm, Eb, F — arpejos doces de caixa de música / piano suave)
-        sequence: [
-          // Compasso 1-2: Bb Maior
-          [116.54, 233.08, 349.23], [293.66], [349.23], [466.16], [349.23], [293.66],
-          [116.54, 349.23, 587.33], [293.66], [349.23], [523.25], [466.16], [349.23],
-          // Compasso 3-4: Gm (Sol menor)
-          [196.00, 293.66, 466.16], [233.08], [293.66], [392.00], [293.66], [233.08],
-          [196.00, 392.00, 587.33], [293.66], [349.23], [523.25], [466.16], [349.23],
-          // Compasso 5-6: Eb Maior
-          [155.56, 233.08, 392.00], [233.08], [311.13], [392.00], [311.13], [233.08],
-          [155.56, 311.13, 466.16], [233.08], [311.13], [440.00], [392.00], [311.13],
-          // Compasso 7-8: F Maior (resolução romântica)
-          [174.61, 261.63, 440.00], [261.63], [349.23], [523.25], [440.00], [349.23],
-          [174.61, 261.63, 466.16], [349.23], [440.00], [349.23], [261.63], [220.00]
-        ],
+        createReverbImpulse(ctx, seconds = 2.1, decay = 2.6) {
+          const rate = ctx.sampleRate;
+          const length = Math.floor(rate * seconds);
+          const impulse = ctx.createBuffer(2, length, rate);
+          for (let ch = 0; ch < 2; ch++) {
+            const data = impulse.getChannelData(ch);
+            let last = 0;
+            for (let i = 0; i < length; i++) {
+              const env = Math.pow(1 - i / length, decay);
+              // Ruído filtrado suave para reverb aveludado de piano
+              const white = Math.random() * 2 - 1;
+              last = (last + 0.08 * white) / 1.08;
+              data[i] = last * env * 2.4;
+            }
+          }
+          return impulse;
+        },
 
         init() {
           if (!this.ctx) {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             this.ctx = new AudioCtx();
+
             this.masterGain = this.ctx.createGain();
-            this.masterGain.gain.value = parseFloat(volumeSlider.value) * 0.42;
+            this.masterGain.gain.value = parseFloat(volumeSlider.value) * 0.62;
             this.masterGain.connect(this.ctx.destination);
+
+            this.dryGain = this.ctx.createGain();
+            this.dryGain.gain.value = 0.78;
+            this.dryGain.connect(this.masterGain);
+
+            this.reverbNode = this.ctx.createConvolver();
+            this.reverbNode.buffer = this.createReverbImpulse(this.ctx, 2.2, 2.5);
+
+            this.wetGain = this.ctx.createGain();
+            this.wetGain.gain.value = 0.42;
+            this.reverbNode.connect(this.wetGain);
+            this.wetGain.connect(this.masterGain);
           }
           if (this.ctx.state === 'suspended') {
             this.ctx.resume();
           }
         },
 
-        playTone(freq, durationSec = 1.45, gainLevel = 0.14) {
-          if (!this.ctx || !this.masterGain) return;
+        // Nota de piano aveludado (mesmo tom quente da versão anterior, com corpo e brilho mais ricos)
+        playPianoNote(freq, durationSec = 1.3, velocity = 0.20, isMelody = false) {
+          if (!this.ctx || !this.dryGain) return;
           const now = this.ctx.currentTime;
 
-          // Mistura de onda senoidal (suave) e triangular (calor de piano elétrico)
-          const osc1 = this.ctx.createOscillator();
-          const osc2 = this.ctx.createOscillator();
+          const oscFund = this.ctx.createOscillator();
+          const oscHarm = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
           const env = this.ctx.createGain();
+          const harmGain = this.ctx.createGain();
 
-          osc1.type = 'sine';
-          osc2.type = 'triangle';
-          osc1.frequency.setValueAtTime(freq, now);
-          osc2.frequency.setValueAtTime(freq * 2, now);
+          oscFund.type = 'sine';
+          oscHarm.type = 'triangle';
+          oscFund.frequency.setValueAtTime(freq, now);
+          oscHarm.frequency.setValueAtTime(freq * 2, now);
 
-          const harmonicGain = this.ctx.createGain();
-          harmonicGain.gain.setValueAtTime(0.18, now);
+          harmGain.gain.setValueAtTime(isMelody ? 0.24 : 0.14, now);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(isMelody ? 3400 : 1850, now);
+          filter.frequency.exponentialRampToValueAtTime(isMelody ? 1200 : 720, now + durationSec);
 
           env.gain.setValueAtTime(0.0001, now);
-          env.gain.exponentialRampToValueAtTime(gainLevel, now + 0.045);
-          env.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+          env.gain.linearRampToValueAtTime(velocity, now + (isMelody ? 0.022 : 0.038));
+          env.gain.exponentialRampToValueAtTime(velocity * 0.45, now + durationSec * 0.45);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + durationSec + 0.18);
 
-          osc1.connect(env);
-          osc2.connect(harmonicGain);
-          harmonicGain.connect(env);
-          env.connect(this.masterGain);
+          oscFund.connect(filter);
+          oscHarm.connect(harmGain);
+          harmGain.connect(filter);
+          filter.connect(env);
 
-          osc1.start(now);
-          osc2.start(now);
-          osc1.stop(now + durationSec + 0.05);
-          osc2.stop(now + durationSec + 0.05);
+          env.connect(this.dryGain);
+          env.connect(this.reverbNode);
+
+          oscFund.start(now);
+          oscHarm.start(now);
+          oscFund.stop(now + durationSec + 0.22);
+          oscHarm.stop(now + durationSec + 0.22);
+        },
+
+        // Cordas cinematográficas sutis ao fundo para dar emoção ao refrão
+        playStringPad(freqs, durationSec = 2.6, gainLevel = 0.032) {
+          if (!this.ctx || !this.dryGain) return;
+          const now = this.ctx.currentTime;
+
+          freqs.forEach((freq) => {
+            const osc = this.ctx.createOscillator();
+            const filter = this.ctx.createBiquadFilter();
+            const env = this.ctx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(680, now);
+
+            env.gain.setValueAtTime(0.0001, now);
+            env.gain.linearRampToValueAtTime(gainLevel, now + 0.45);
+            env.gain.setValueAtTime(gainLevel * 0.88, now + Math.max(0.5, durationSec - 0.55));
+            env.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+            osc.connect(filter);
+            filter.connect(env);
+            env.connect(this.reverbNode);
+
+            osc.start(now);
+            osc.stop(now + durationSec + 0.08);
+
+            const entry = { osc, env };
+            this.activePads.push(entry);
+            osc.onended = () => {
+              const idx = this.activePads.indexOf(entry);
+              if (idx !== -1) this.activePads.splice(idx, 1);
+            };
+          });
+        },
+
+        fadeOutPads() {
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          this.activePads.forEach(({ osc, env }) => {
+            try {
+              env.gain.cancelScheduledValues(now);
+              env.gain.setTargetAtTime(0.0001, now, 0.08);
+              osc.stop(now + 0.25);
+            } catch (e) {
+              // Ignora oscilador já finalizado
+            }
+          });
+          this.activePads = [];
         },
 
         start() {
@@ -1726,17 +2019,43 @@
           durationLabel.textContent = formatTime(this.loopDurationSec);
 
           const tick = () => {
-            const notes = this.sequence[this.stepIndex % this.sequence.length];
-            notes.forEach((freq, idx) => {
-              const isChordRoot = idx === 0 && notes.length > 1;
-              this.playTone(freq, isChordRoot ? 2.1 : 1.25, isChordRoot ? 0.15 : 0.11);
-            });
+            const measureIdx = Math.floor(this.stepIndex / this.stepsPerMeasure);
+            const beatStep = this.stepIndex % this.stepsPerMeasure;
+            const measure = CHORUS_MEASURES[measureIdx];
 
-            this.stepIndex = (this.stepIndex + 1) % this.sequence.length;
-            this.elapsedSec = (this.elapsedSec + this.stepMs / 1000) % this.loopDurationSec;
+            if (measure) {
+              if (beatStep === 0) {
+                audioModeBadge.textContent = measure.label;
+              }
 
-            currentTimeLabel.textContent = formatTime(this.elapsedSec);
-            progressFill.style.width = `${(this.elapsedSec / this.loopDurationSec) * 100}%`;
+              // Dispara pad de cordas no tempo certo
+              measure.pad.forEach(([step, freqs, dur]) => {
+                if (step === beatStep) {
+                  this.playStringPad(freqs, dur, 0.032);
+                }
+              });
+
+              // Dispara arpejo de piano da mão esquerda
+              measure.arp.forEach(([step, freq]) => {
+                if (step === beatStep) {
+                  const isBass = step === 0 || step === 6;
+                  this.playPianoNote(freq, isBass ? 1.85 : 1.15, isBass ? 0.14 : 0.095, false);
+                }
+              });
+
+              // Dispara melodia principal do refrão na mão direita
+              measure.mel.forEach(([step, freq, dur, vel]) => {
+                if (step === beatStep) {
+                  this.playPianoNote(freq, dur, vel, true);
+                }
+              });
+            }
+
+            const elapsedSec = (this.stepIndex * this.stepMs) / 1000;
+            currentTimeLabel.textContent = formatTime(elapsedSec);
+            progressFill.style.width = `${(this.stepIndex / this.totalSteps) * 100}%`;
+
+            this.stepIndex = (this.stepIndex + 1) % this.totalSteps;
           };
 
           tick();
@@ -1748,18 +2067,20 @@
             clearInterval(this.timerId);
             this.timerId = null;
           }
+          this.fadeOutPads();
         },
 
         setVolume(val) {
           if (this.masterGain && this.ctx) {
-            this.masterGain.gain.setTargetAtTime(val * 0.42, this.ctx.currentTime, 0.05);
+            this.masterGain.gain.setTargetAtTime(val * 0.62, this.ctx.currentTime, 0.05);
           }
         },
 
         seekPercent(pct) {
-          this.elapsedSec = pct * this.loopDurationSec;
-          this.stepIndex = Math.floor(pct * this.sequence.length) % this.sequence.length;
-          currentTimeLabel.textContent = formatTime(this.elapsedSec);
+          this.fadeOutPads();
+          this.stepIndex = Math.floor(pct * this.totalSteps) % this.totalSteps;
+          const elapsedSec = (this.stepIndex * this.stepMs) / 1000;
+          currentTimeLabel.textContent = formatTime(elapsedSec);
           progressFill.style.width = `${pct * 100}%`;
         }
       };
@@ -1772,17 +2093,20 @@
       async function startPlayback() {
         if (!useSynthFallback && !mp3Failed) {
           try {
+            // Se o MP3 completo estiver carregado, começa direto no refrão na primeira vez
+            if (!mp3JumpedToChorus && Number.isFinite(bgMusic.duration) && bgMusic.duration > MP3_CHORUS_START_SEC + 15) {
+              bgMusic.currentTime = MP3_CHORUS_START_SEC;
+              mp3JumpedToChorus = true;
+            }
             await bgMusic.play();
-            audioModeBadge.textContent = 'Faixa Original';
+            audioModeBadge.textContent = 'Refrão • Original';
             updatePlayUI(true);
             return;
           } catch (err) {
-            // Se o arquivo local .mp3 não estiver presente, ativa o sintetizador imediatamente
             useSynthFallback = true;
           }
         }
         useSynthFallback = true;
-        audioModeBadge.textContent = 'Piano Suave';
         SynthEngine.start();
         updatePlayUI(true);
       }
@@ -1804,10 +2128,13 @@
         }
       });
 
-      // Atualiza barra de progresso quando o MP3 real estiver tocando
       bgMusic.addEventListener('loadedmetadata', () => {
         if (!useSynthFallback && Number.isFinite(bgMusic.duration)) {
           durationLabel.textContent = formatTime(bgMusic.duration);
+          if (!mp3JumpedToChorus && bgMusic.duration > MP3_CHORUS_START_SEC + 15) {
+            bgMusic.currentTime = MP3_CHORUS_START_SEC;
+            mp3JumpedToChorus = true;
+          }
         }
       });
 
@@ -1820,7 +2147,6 @@
         }
       });
 
-      // Clique na barra de progresso para avançar/voltar
       progressBar.addEventListener('click', (e) => {
         const rect = progressBar.getBoundingClientRect();
         const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
@@ -1831,7 +2157,6 @@
         }
       });
 
-      // Controle de volume
       volumeSlider.addEventListener('input', (e) => {
         const val = parseFloat(e.target.value);
         bgMusic.volume = val;
@@ -1859,32 +2184,32 @@
         {
           badge: 'Enfeite 1 • O Encontro em Forks',
           title: 'Meu Lar Eterno',
-          text: '“Assim como Edward encontrou em Bella a sua única razão para existir em meio às florestas nubladas de Forks, eu encontrei em você o meu lar. Nem mil anos, nem o inverno mais rigoroso, e muito menos qualquer lobão por aí seria capaz de mudar o que sinto. Feliz Natal, meu amor eterno.”'
+          text: '“Assim como Edward encontrou em Bella a sua única razão para existir em meio às florestas nubladas de Forks, eu encontrei em você, minha Vampira, o meu lar. Nem mil anos, nem o inverno mais rigoroso seriam capazes de mudar o que sinto. Feliz Natal, meu amor eterno.”'
         },
         {
-          badge: 'Enfeite 2 • Pele de Diamante',
-          title: 'O Seu Brilho Único',
-          text: '“Em Forks quase nunca faz sol, mas toda vez que você sorri, o meu mundo inteiro reluz como diamante. Não existe estrela nessa árvore de Natal que consiga competir com a luz que você trouxe para a minha vida.”'
+          badge: 'Enfeite 2 • Mais Forte Que o Sol',
+          title: 'Na Pele e no Coração',
+          text: '“Em Forks quase nunca faz sol, mas com você por perto eu nunca precisei dele. Minha Vampira, você brilha mais que o próprio sol — na pele, reluzindo como diamante, e no coração, com uma luz que faz a minha vida inteira ganhar cor.”'
         },
         {
           badge: 'Enfeite 3 • Promessa de Natal',
           title: 'Escolher Você Todos os Dias',
-          text: '“Minha promessa para este Natal e para todos os próximos é simples: ser o seu porto seguro nos dias de chuva, o seu riso fácil nos dias leves e o seu amor mais fiel em todas as estações.”'
+          text: '“Minha promessa para este Natal e para todos os próximos é simples, minha Vampira: ser o seu porto seguro nos dias de chuva, o seu riso fácil nos dias leves e o seu amor mais fiel em todas as estações.”'
         },
         {
-          badge: 'Enfeite 4 • Aviso Para La Push',
-          title: 'Mais Quente Que Um Lobão',
-          text: '“Jacob pode até ter aquela temperatura corporal de lobão de La Push, mas nada nesse planeta aquece o meu coração tão rápido quanto o seu abraço apertado numa noite fria de dezembro.”'
+          badge: 'Enfeite 4 • Calor de Dezembro',
+          title: 'A Luz Que Aquece o Inverno',
+          text: '“Não importa o quão gelada esteja a neve caindo sobre os pinheiros de Forks: basta o brilho do seu coração e um abraço seu, minha Vampira, para derreter qualquer frio e aquecer o meu peito por inteiro.”'
         },
         {
           badge: 'Enfeite 5 • Nosso Refúgio',
           title: 'Nosso Pequeno Infinito',
-          text: '“Gosto de pensar que cada memória que construímos juntos é como um enfeite pendurado na nossa história. Das conversas bobas de madrugada aos planos malucos para o futuro, tudo fica perfeito quando é com você.”'
+          text: '“Gosto de pensar que cada memória que construímos juntos é como um enfeite pendurado na nossa história. Das conversas bobas de madrugada aos planos para o futuro, tudo fica perfeito quando é com você.”'
         },
         {
           badge: 'Enfeite 6 • A Thousand Years',
           title: 'Por Mais Mil Anos',
-          text: '“Eu te amei antes mesmo de saber que te procurava, te amo em cada batida do meu coração hoje, e prometo continuar te amando por mais mil anos — e depois, por mais mil Natais.”'
+          text: '“Eu te amei antes mesmo de saber que te procurava, te amo em cada batida do meu coração hoje, e prometo continuar te amando, minha Vampira, por mais mil anos — e depois, por mais mil Natais.”'
         }
       ];
 
@@ -1907,7 +2232,6 @@
         modalMessage.textContent = data.text;
         modal.classList.add('active');
 
-        // Ilumina o enfeite permanentemente
         buttonEl.classList.add('illuminated');
         discoveredSet.add(index);
 
@@ -1963,10 +2287,10 @@
       }, 1000);
 
       const millenniumQuotes = [
-        'Mais mil anos garantidos — e ainda vai parecer pouco tempo ao seu lado.',
+        'Mais mil anos garantidos ao lado da minha Vampira — e ainda vai parecer pouco tempo.',
         'Nem toda a eternidade de Forks daria conta de tudo o que sinto por você.',
         'Promessa renovada! Nosso amor oficialmente não tem prazo de validade.',
-        'Mais mil Natais de mãos dadas, com direito a chocolate quente e neve.'
+        'Mais mil Natais de mãos dadas, com você brilhando mais que o próprio sol.'
       ];
       let quoteIdx = 0;
 
@@ -1976,7 +2300,6 @@
         eternityNote.textContent = millenniumQuotes[quoteIdx % millenniumQuotes.length];
         quoteIdx++;
 
-        // Pequeno pulso visual no número
         eternityYearsEl.style.transform = 'scale(1.18)';
         eternityYearsEl.style.transition = 'transform 0.25s ease';
         setTimeout(() => {
