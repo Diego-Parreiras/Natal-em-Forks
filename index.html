@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natal em Forks • Nosso Amor Eterno</title>
+
+  <!-- Google Fonts: Cinzel (cinematográfico), Playfair Display (romântico) e Montserrat (limpo/moderno) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       VARIÁVEIS & RESET GLOBAL — PALETA "NATAL EM FORKS"
+       ========================================================================== */
+    :root {
+      --midnight: #0b132b;
+      --midnight-deep: #050914;
+      --pine: #1b4332;
+      --pine-dark: #0f291e;
+      --burgundy: #780000;
+      --burgundy-light: #a31621;
+      --snow: #f8f9fa;
+      --gold: #e5c158;
+      --gold-soft: #f6e2a1;
+      --silver: #dbe7f0;
+      --diamond: #ffffff;
+      --glass-bg: rgba(11, 19, 43, 0.62);
+      --glass-border: rgba(248, 249, 250, 0.16);
+      --shadow-glow: 0 0 28px rgba(229, 193, 88, 0.28);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at 50% 12%, #17274d 0%, var(--midnight) 42%, var(--pine-dark) 82%, var(--midnight-deep) 100%);
+      color: var(--snow);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.7;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* ==========================================================================
+       CAMADAS DE FUNDO: CANVAS NEVE/DIAMANTE, NÉVOA E FLORESTA DE FORKS
+       ========================================================================== */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Brilho suave na tela quando o modo "Pele ao Sol" está ativo */
+    body.sunlight-mode::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.12), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(219, 231, 240, 0.14), transparent 50%),
+        radial-gradient(circle at 50% 60%, rgba(229, 193, 88, 0.08), transparent 55%);
+      animation: diamondPulse 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes diamondPulse {
+      from { opacity: 0.45; }
+      to { opacity: 1; }
+    }
+
+    /* Névoa flutuante de Forks */
+    .mist-layer {
+      position: fixed;
+      bottom: 0;
+      left: -20%;
+      width: 140%;
+      height: 45vh;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(ellipse at bottom, rgba(219, 231, 240, 0.14) 0%, rgba(27, 67, 50, 0.08) 45%, transparent 75%);
+      filter: blur(24px);
+      animation: driftMist 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftMist {
+      0% { transform: translateX(-4%) translateY(0); }
+      100% { transform: translateX(4%) translateY(-12px); }
+    }
+
+    /* Silhueta de pinheiros de Forks em SVG no rodapé fixo */
+    .forest-backdrop {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 220px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.85;
+    }
+
+    .forest-backdrop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ==========================================================================
+       LUZES DE NATAL PISCANDO NO TOPO DA TELA
+       ========================================================================== */
+    .christmas-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 20;
+      padding: 0 8px;
+      overflow: hidden;
+    }
+
+    .christmas-lights::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: -2%;
+      width: 104%;
+      height: 22px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.18);
+      border-radius: 50%;
+    }
+
+    .bulb {
+      position: relative;
+      width: 10px;
+      height: 16px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 8px;
+      animation: twinkle 2.4s infinite ease-in-out;
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 2px;
+      width: 6px;
+      height: 5px;
+      background: #2b2d42;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(3n+1) {
+      background: var(--gold);
+      box-shadow: 0 0 12px 3px rgba(229, 193, 88, 0.8);
+      animation-delay: 0s;
+    }
+
+    .bulb:nth-child(3n+2) {
+      background: #d90429;
+      box-shadow: 0 0 12px 3px rgba(217, 4, 41, 0.8);
+      animation-delay: 0.8s;
+    }
+
+    .bulb:nth-child(3n+3) {
+      background: #e0f2fe;
+      box-shadow: 0 0 12px 3px rgba(224, 242, 254, 0.85);
+      animation-delay: 1.5s;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.9); }
+    }
+
+    /* ==========================================================================
+       TELA DE BOAS-VINDAS (ENVELOPE LACRADO — DESBLOQUEIO DE ÁUDIO)
+       ========================================================================== */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(27, 67, 50, 0.45), transparent 60%),
+        linear-gradient(160deg, #050914 0%, #0b132b 55%, #16070c 100%);
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    .welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      max-width: 500px;
+      width: 100%;
+      padding: 44px 32px;
+      text-align: center;
+      border-radius: 22px;
+      background: rgba(11, 19, 43, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(229, 193, 88, 0.35);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 32px rgba(229, 193, 88, 0.08);
+      position: relative;
+    }
+
+    .wax-seal-icon {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 32%, var(--burgundy-light), var(--burgundy) 68%, #420000 100%);
+      border: 2px solid rgba(229, 193, 88, 0.6);
+      box-shadow: 0 8px 24px rgba(120, 0, 0, 0.65), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      color: var(--gold-soft);
+      letter-spacing: 1px;
+      animation: sealFloat 3.5s ease-in-out infinite;
+    }
+
+    @keyframes sealFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .welcome-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 3.5px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .welcome-card h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.7rem, 4.5vw, 2.3rem);
+      font-weight: 600;
+      color: var(--snow);
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .welcome-card p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--silver);
+      margin-bottom: 30px;
+    }
+
+    .btn-open-gift {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 32px;
+      border-radius: 50px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--burgundy) 0%, #520000 100%);
+      color: var(--snow);
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(120, 0, 0, 0.5), 0 0 18px rgba(229, 193, 88, 0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .btn-open-gift:hover {
+      transform: translateY(-3px) scale(1.02);
+      background: linear-gradient(135deg, var(--burgundy-light) 0%, var(--burgundy) 100%);
+      box-shadow: 0 14px 34px rgba(120, 0, 0, 0.65), 0 0 24px rgba(229, 193, 88, 0.45);
+    }
+
+    .welcome-hint {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: rgba(219, 231, 240, 0.65);
+    }
+
+    /* ==========================================================================
+       CONTEÚDO PRINCIPAL
+       ========================================================================== */
+    .main-container {
+      position: relative;
+      z-index: 5;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 86px 20px 140px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 1.1s ease 0.2s, transform 1.1s ease 0.2s;
+    }
+
+    .main-container.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Romântico */
+    .hero {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(27, 67, 50, 0.5);
+      border: 1px solid rgba(229, 193, 88, 0.35);
+      color: var(--gold-soft);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.1rem, 6vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #dbe7f0 55%, var(--gold-soft) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 30px rgba(255, 255, 255, 0.16);
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.5vw, 1.32rem);
+      color: var(--silver);
+      max-width: 720px;
+      margin: 0 auto 28px;
+    }
+
+    /* Botões Mágicos Interativos ("Brilho na Luz do Sol" & "Neve Mágica") */
+    .magic-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .magic-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      color: var(--snow);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .magic-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(229, 193, 88, 0.22);
+    }
+
+    .magic-btn.active {
+      background: linear-gradient(135deg, rgba(229, 193, 88, 0.25), rgba(219, 231, 240, 0.25));
+      border-color: var(--gold-soft);
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(246, 226, 161, 0.45);
+    }
+
+    /* ==========================================================================
+       SEÇÃO 1: NARRATIVA ROMÂNTICA (EDWARD, BELLA & O LOBÃO)
+       ========================================================================== */
+    .story-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      margin-bottom: 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+    }
+
+    .story-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .story-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.08rem, 2.3vw, 1.3rem);
+      color: var(--snow);
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+
+    .story-subnote {
+      font-size: 0.94rem;
+      color: var(--gold-soft);
+      max-width: 680px;
+      margin: 0 auto;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ==========================================================================
+       SEÇÃO 2: ÁRVORE DE NATAL INTERATIVA DE FORKS
+       ========================================================================== */
+    .section-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .section-header p {
+      color: var(--silver);
+      font-size: 0.96rem;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .tree-section {
+      margin-bottom: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ornament-progress {
+      margin-bottom: 20px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(11, 19, 43, 0.72);
+      border: 1px solid rgba(229, 193, 88, 0.32);
+      font-size: 0.85rem;
+      color: var(--gold-soft);
+      transition: all 0.4s ease;
+    }
+
+    .ornament-progress.completed {
+      background: rgba(27, 67, 50, 0.75);
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(229, 193, 88, 0.4);
+    }
+
+    /* Container com aspect-ratio idêntico ao SVG (400x520) para posicionamento preciso dos enfeites */
+    .tree-wrapper {
+      position: relative;
+      width: min(430px, 92vw);
+      aspect-ratio: 400 / 520;
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.65));
+    }
+
+    .tree-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tree-star {
+      transform-origin: 200px 58px;
+      animation: starGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes starGlow {
+      from { filter: drop-shadow(0 0 6px #e5c158); transform: scale(1); }
+      to { filter: drop-shadow(0 0 18px #fff5cc); transform: scale(1.08); }
+    }
+
+    /* Enfeites Clicáveis */
+    .ornament {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: clamp(36px, 9.5vw, 46px);
+      height: clamp(36px, 9.5vw, 46px);
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1rem;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      z-index: 4;
+      outline: none;
+    }
+
+    /* Alça metálica no topo de cada bola */
+    .ornament::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 6px;
+      background: linear-gradient(90deg, #b89434, #f6e2a1, #b89434);
+      border-radius: 2px 2px 0 0;
+    }
+
+    /* Reflexo especular de vidro */
+    .ornament::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      width: 11px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+
+    .ornament:hover,
+    .ornament:focus-visible {
+      transform: translate(-50%, -50%) scale(1.22);
+      z-index: 6;
+    }
+
+    /* Cores individuais das bolas */
+    .orn-burgundy {
+      background: radial-gradient(circle at 30% 30%, #c1121f, var(--burgundy) 70%, #450000 100%);
+      box-shadow: 0 4px 16px rgba(193, 18, 31, 0.55);
+    }
+
+    .orn-silver {
+      background: radial-gradient(circle at 30% 30%, #ffffff, #b8c9d9 65%, #5c7085 100%);
+      color: var(--midnight);
+      box-shadow: 0 4px 16px rgba(219, 231, 240, 0.55);
+    }
+
+    .orn-gold {
+      background: radial-gradient(circle at 30% 30%, #fff3c4, var(--gold) 65%, #8f6b12 100%);
+      color: #3d2a00;
+      box-shadow: 0 4px 16px rgba(229, 193, 88, 0.6);
+    }
+
+    .orn-emerald {
+      background: radial-gradient(circle at 30% 30%, #52b788, var(--pine) 70%, #081c15 100%);
+      box-shadow: 0 4px 16px rgba(82, 183, 136, 0.5);
+    }
+
+    .orn-sapphire {
+      background: radial-gradient(circle at 30% 30%, #4ea8de, #1d3557 70%, #0b132b 100%);
+      box-shadow: 0 4px 16px rgba(78, 168, 222, 0.55);
+    }
+
+    .orn-ruby {
+      background: radial-gradient(circle at 30% 30%, #ff4d6d, #800f2f 70%, #4a0519 100%);
+      box-shadow: 0 4px 16px rgba(255, 77, 109, 0.55);
+    }
+
+    /* Estado brilhante após o enfeite ser clicado */
+    .ornament.illuminated {
+      border-color: #ffffff;
+      box-shadow:
+        0 0 14px 4px rgba(246, 226, 161, 0.9),
+        0 0 28px 8px rgba(255, 255, 255, 0.45);
+      animation: ornamentShine 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes ornamentShine {
+      from {
+        box-shadow: 0 0 12px 3px rgba(246, 226, 161, 0.8), 0 0 24px 6px rgba(255, 255, 255, 0.35);
+      }
+      to {
+        box-shadow: 0 0 20px 6px rgba(255, 255, 255, 0.95), 0 0 38px 12px rgba(229, 193, 88, 0.6);
+      }
+    }
+
+    /* ==========================================================================
+       SEÇÃO 3: CONTADOR DE ETERNIDADE
+       ========================================================================== */
+    .eternity-card {
+      background: linear-gradient(145deg, rgba(11, 19, 43, 0.76), rgba(27, 67, 50, 0.42));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(229, 193, 88, 0.32);
+      border-radius: 24px;
+      padding: 38px 26px;
+      text-align: center;
+      margin-bottom: 76px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42);
+    }
+
+    .eternity-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .eternity-headline {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.45rem, 4vw, 2.3rem);
+      color: var(--snow);
+      margin-bottom: 24px;
+    }
+
+    .eternity-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(72px, 130px));
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .eternity-box {
+      background: rgba(5, 9, 20, 0.55);
+      border: 1px solid rgba(248, 249, 250, 0.14);
+      border-radius: 16px;
+      padding: 16px 10px;
+    }
+
+    .eternity-num {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.35rem, 3.5vw, 1.95rem);
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1.2;
+    }
+
+    .eternity-unit {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--silver);
+    }
+
+    .btn-add-millennium {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 193, 88, 0.6);
+      background: rgba(120, 0, 0, 0.65);
+      color: var(--snow);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-add-millennium:hover {
+      background: var(--burgundy-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(163, 22, 33, 0.5);
+    }
+
+    .eternity-note {
+      margin-top: 12px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: rgba(219, 231, 240, 0.85);
+    }
+
+    /* ==========================================================================
+       SEÇÃO 4: CÁPSULA DO TEMPO / CARTINHA FINAL (ENVELOPE 3D EM CSS)
+       ========================================================================== */
+    .capsule-section {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 26px;
+      transition: padding-top 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-stage.open {
+      padding-top: 255px;
+    }
+
+    .envelope-3d {
+      position: relative;
+      width: min(370px, 90vw);
+      height: 235px;
+      perspective: 1200px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Fundo interno do envelope */
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #590000 0%, #3a0000 100%);
+      border-radius: 12px;
+      border: 1px solid rgba(229, 193, 88, 0.4);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58);
+      z-index: 1;
+    }
+
+    /* Carta interna que desliza para fora ao abrir */
+    .env-letter {
+      position: absolute;
+      left: 5%;
+      bottom: 12px;
+      width: 90%;
+      height: 190px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f5ebd9 100%);
+      color: #241818;
+      border-radius: 8px;
+      padding: 22px 20px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(184, 148, 52, 0.45);
+      z-index: 2;
+      overflow: hidden;
+      transition:
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.5s ease;
+    }
+
+    .envelope-3d.open .env-letter {
+      transform: translateY(-220px);
+      height: 315px;
+      z-index: 6;
+      overflow-y: auto;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5), 0 0 24px rgba(229, 193, 88, 0.3);
+    }
+
+    .env-letter h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      color: var(--burgundy);
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(120, 0, 0, 0.2);
+      padding-bottom: 6px;
+    }
+
+    .env-letter p {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #2c1e1e;
+      margin-bottom: 10px;
+    }
+
+    .env-letter .signature {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--pine);
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+
+    /* Bolso frontal do envelope (dobras esquerda, direita e base via clip-path) */
+    .env-front {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .env-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #6e0000 0%, #8a0f18 50%, #5c0000 100%);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .env-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 48%, rgba(229, 193, 88, 0.14) 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    }
+
+    /* Aba superior com animação 3D real */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #8f0d16 0%, var(--burgundy) 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s ease;
+      z-index: 5;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .envelope-3d.open .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Selo dourado no centro do envelope */
+    .env-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff0b8, var(--gold) 65%, #997115 100%);
+      color: #4a0000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      z-index: 7;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .envelope-3d.open .env-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    .envelope-caption {
+      margin-top: 18px;
+      font-size: 0.86rem;
+      color: var(--gold-soft);
+      letter-spacing: 0.6px;
+    }
+
+    /* ==========================================================================
+       MODAL DE MENSAGENS DOS ENFEITES (VIDRO FOSCO / CARTA ANTIGA)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(5, 9, 20, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      max-width: 520px;
+      width: 100%;
+      background: linear-gradient(155deg, rgba(16, 28, 56, 0.94), rgba(15, 41, 30, 0.92));
+      border: 1px solid rgba(229, 193, 88, 0.5);
+      border-radius: 22px;
+      padding: 36px 30px 30px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72), inset 0 0 28px rgba(229, 193, 88, 0.08);
+      transform: scale(0.9) translateY(16px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.active .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close-x {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--snow);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .modal-close-x:hover {
+      background: rgba(120, 0, 0, 0.75);
+    }
+
+    .modal-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      color: var(--snow);
+      margin-bottom: 16px;
+    }
+
+    .modal-divider {
+      width: 72px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 20px;
+    }
+
+    .modal-message {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: #eef4f8;
+      margin-bottom: 26px;
+    }
+
+    .modal-btn {
+      padding: 11px 28px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--burgundy), #520000);
+      color: var(--snow);
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(120, 0, 0, 0.55);
+    }
+
+    /* ==========================================================================
+       PLAYER DE MÚSICA FLUTUANTE ("A THOUSAND YEARS")
+       ========================================================================== */
+    .music-player {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 800;
+      width: 325px;
+      max-width: calc(100vw - 24px);
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(11, 19, 43, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(229, 193, 88, 0.35);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .player-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .player-play-btn {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--burgundy-light), var(--burgundy));
+      color: var(--snow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(120, 0, 0, 0.5);
+      transition: transform 0.2s ease;
+    }
+
+    .player-play-btn:hover {
+      transform: scale(1.07);
+    }
+
+    .player-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .player-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--snow);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-artist {
+      font-size: 0.72rem;
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .player-mode-badge {
+      font-size: 0.65rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(27, 67, 50, 0.7);
+      border: 1px solid rgba(229, 193, 88, 0.3);
+      color: var(--silver);
+    }
+
+    .player-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      color: var(--silver);
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--burgundy-light), var(--gold));
+      border-radius: 999px;
+      transition: width 0.15s linear;
+    }
+
+    .player-volume-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--silver);
+    }
+
+    .volume-slider {
+      flex: 1;
+      accent-color: var(--gold);
+      cursor: pointer;
+      height: 4px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE MOBILE
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .main-container {
+        padding: 72px 16px 175px;
+      }
+
+      .story-card {
+        padding: 26px 20px;
+      }
+
+      .eternity-grid {
+        grid-template-columns: repeat(2, minmax(110px, 1fr));
+      }
+
+      .envelope-stage.open {
+        padding-top: 260px;
+      }
+
+      .envelope-3d.open .env-letter {
+        transform: translateY(-230px);
+        height: 300px;
+      }
+
+      .music-player {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- ========================================================================
+       CANVAS PARA NEVE CONTÍNUA & PARTÍCULAS DE DIAMANTE ("PELE AO SOL")
+       ======================================================================== -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Névoa de Forks -->
+  <div class="mist-layer" aria-hidden="true"></div>
+
+  <!-- Silhueta de Pinheiros de Forks em SVG (sem dependência de imagens externas) -->
+  <div class="forest-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Camada distante de pinheiros na neblina -->
+      <path fill="#102920" fill-opacity="0.65" d="M0,220 L0,145 L35,95 L60,135 L95,70 L130,135 L165,85 L205,145 L245,60 L290,140 L330,90 L370,150 L415,75 L460,140 L510,55 L555,138 L600,88 L645,148 L690,68 L740,142 L785,82 L830,145 L880,58 L930,140 L975,92 L1020,150 L1070,72 L1115,142 L1165,64 L1215,140 L1260,86 L1305,145 L1355,68 L1405,135 L1440,100 L1440,220 Z" />
+      <!-- Camada frontal mais escura -->
+      <path fill="#07130f" d="M0,220 L0,165 L25,130 L48,162 L78,112 L110,168 L148,118 L182,170 L220,105 L260,168 L305,122 L345,175 L390,108 L430,172 L475,115 L520,174 L565,102 L612,172 L658,125 L702,178 L752,110 L798,172 L848,120 L892,174 L942,106 L990,170 L1038,124 L1085,176 L1132,112 L1182,172 L1228,118 L1278,175 L1328,108 L1378,168 L1418,132 L1440,160 L1440,220 Z" />
+    </svg>
+  </div>
+
+  <!-- Luzes de Natal sutis piscando no topo da tela -->
+  <div class="christmas-lights" id="christmasLights" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       TELA INICIAL: ENVELOPE LACRADO (INICIA A MÚSICA E REVELA A EXPERIÊNCIA)
+       ======================================================================== -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-card">
+      <div class="wax-seal-icon" aria-hidden="true">♥</div>
+      <span class="welcome-tag">Forks, Washington • 25 de Dezembro</span>
+      <h1>Um Natal Para Toda a Eternidade</h1>
+      <p>
+        “Eu morri todos os dias esperando por você... mas bastou te encontrar para descobrir que mil anos ainda serão pouco ao seu lado.”
+      </p>
+      <button class="btn-open-gift" id="openGiftBtn" type="button">
+        <span>✨</span>
+        <span>Abrir Presente de Natal</span>
+      </button>
+      <div class="welcome-hint">Recomendado com som ativado • Trilha sonora pronta</div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CONTEÚDO PRINCIPAL DA PÁGINA
+       ======================================================================== -->
+  <main class="main-container" id="mainContainer">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-eyebrow">❄️ Especial de Natal em Forks ❄️</div>
+      <h1 class="hero-title">Mil Anos de Nós Dois</h1>
+      <p class="hero-subtitle">
+        Entre a neblina das florestas de pinheiros e o brilho discreto da neve de Natal, existe uma história de amor que nem o tempo, nem o inverno mais frio conseguem apagar.
+      </p>
+
+      <!-- Botões Interativos de Clima & Brilho -->
+      <div class="magic-controls">
+        <button class="magic-btn" id="sunlightBtn" type="button">
+          <span>💎</span>
+          <span>Brilho na Luz do Sol</span>
+        </button>
+        <button class="magic-btn" id="snowBtn" type="button">
+          <span>❄️</span>
+          <span>Neve Mágica</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- NARRATIVA ROMÂNTICA (EDWARD & BELLA + MENÇÃO CARINHOSA AO LOBÃO) -->
+    <section class="story-card" aria-label="Nossa história em Forks">
+      <p class="story-quote">
+        “Se a nossa história fosse escrita em Forks, nós seríamos exatamente como <strong>Edward e Bella</strong>: um encontro improvável que virou destino, um amor magnético que desafia o relógio e transforma qualquer dia nublado no lugar mais bonito do mundo.”
+      </p>
+      <p class="story-subnote">
+        🐺 <em>E vale deixar registrado:</em> nem o calor lendário de um <strong>Lobão de La Push</strong> supera o quanto o meu coração aquece só de segurar a sua mão neste Natal.
+      </p>
+    </section>
+
+    <!-- ÁRVORE DE NATAL INTERATIVA DE FORKS -->
+    <section class="tree-section" aria-label="Árvore de Natal interativa">
+      <div class="section-header">
+        <h2>A Árvore de Natal de Forks</h2>
+        <p>
+          Cada enfeite guarda uma promessa, uma memória ou uma confissão feita especialmente para você. Clique em cada bola para iluminar a nossa árvore.
+        </p>
+      </div>
+
+      <div class="ornament-progress" id="ornamentProgress">
+        ✨ 0 de 6 enfeites iluminados
+      </div>
+
+      <div class="tree-wrapper">
+        <!-- SVG da Árvore de Pinheiro com guirlandas e estrela -->
+        <svg class="tree-svg" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Árvore de Natal estilizada de Forks">
+          <defs>
+            <linearGradient id="pineGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2d6a4f" />
+              <stop offset="55%" stop-color="#1b4332" />
+              <stop offset="100%" stop-color="#0d261c" />
+            </linearGradient>
+            <linearGradient id="pineGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#255942" />
+              <stop offset="100%" stop-color="#0b2017" />
+            </linearGradient>
+            <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2b1b12" />
+              <stop offset="50%" stop-color="#4a2e1f" />
+              <stop offset="100%" stop-color="#21140d" />
+            </linearGradient>
+            <radialGradient id="starGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="50%" stop-color="#f6e2a1" />
+              <stop offset="100%" stop-color="#c99a2e" />
+            </radialGradient>
+          </defs>
+
+          <!-- Sombra suave na neve -->
+          <ellipse cx="200" cy="492" rx="118" ry="16" fill="rgba(0, 0, 0, 0.45)" />
+          <!-- Monte de neve na base -->
+          <ellipse cx="200" cy="488" rx="95" ry="11" fill="rgba(248, 249, 250, 0.22)" />
+
+          <!-- Tronco -->
+          <rect x="176" y="425" width="48" height="64" rx="6" fill="url(#trunkGrad)" />
+
+          <!-- Camada inferior do pinheiro -->
+          <path d="M200,270 L355,440 Q275,454 200,442 Q125,454 45,440 Z" fill="url(#pineGrad2)" />
+          <!-- Camada intermediária inferior -->
+          <path d="M200,195 L328,358 Q265,372 200,360 Q135,372 72,358 Z" fill="url(#pineGrad1)" />
+          <!-- Camada intermediária superior -->
+          <path d="M200,128 L296,272 Q248,284 200,274 Q152,284 104,272 Z" fill="url(#pineGrad2)" />
+          <!-- Topo do pinheiro -->
+          <path d="M200,70 L262,188 Q232,198 200,190 Q168,198 138,188 Z" fill="url(#pineGrad1)" />
+
+          <!-- Guirlandas douradas delicadas -->
+          <path d="M148,176 Q200,206 254,174" fill="none" stroke="#e5c158" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.85" />
+          <path d="M114,262 Q200,302 288,260" fill="none" stroke="#f6e2a1" stroke-width="2.6" stroke-dasharray="5 7" opacity="0.82" />
+          <path d="M84,346 Q200,394 316,344" fill="none" stroke="#e5c158" stroke-width="2.8" stroke-dasharray="5 7" opacity="0.82" />
+          <path d="M58,428 Q200,470 342,426" fill="none" stroke="#dbe7f0" stroke-width="2.4" stroke-dasharray="4 8" opacity="0.7" />
+
+          <!-- Pontos de luzes pisca-pisca na árvore -->
+          <circle cx="176" cy="148" r="3" fill="#fff3c4" opacity="0.9" />
+          <circle cx="226" cy="164" r="3" fill="#dbe7f0" opacity="0.9" />
+          <circle cx="152" cy="235" r="3.2" fill="#e5c158" opacity="0.95" />
+          <circle cx="248" cy="242" r="3" fill="#ffffff" opacity="0.9" />
+          <circle cx="198" cy="306" r="3.4" fill="#fff3c4" opacity="0.95" />
+          <circle cx="122" cy="322" r="3" fill="#dbe7f0" opacity="0.85" />
+          <circle cx="278" cy="330" r="3" fill="#e5c158" opacity="0.9" />
+          <circle cx="165" cy="402" r="3.2" fill="#ffffff" opacity="0.9" />
+          <circle cx="242" cy="408" r="3.2" fill="#fff3c4" opacity="0.95" />
+
+          <!-- Estrela brilhante no topo -->
+          <polygon class="tree-star" fill="url(#starGrad)" points="200,26 210,48 234,50 215,65 221,88 200,75 179,88 185,65 166,50 190,48" />
+        </svg>
+
+        <!-- 6 Enfeites Clicáveis posicionados sobre a árvore -->
+        <button class="ornament orn-burgundy" style="top: 31%; left: 46%;" data-id="0" aria-label="Abrir mensagem do enfeite 1">♥</button>
+        <button class="ornament orn-silver"   style="top: 42%; left: 58%;" data-id="1" aria-label="Abrir mensagem do enfeite 2">✦</button>
+        <button class="ornament orn-gold"     style="top: 53%; left: 37%;" data-id="2" aria-label="Abrir mensagem do enfeite 3">★</button>
+        <button class="ornament orn-emerald"  style="top: 62%; left: 63%;" data-id="3" aria-label="Abrir mensagem do enfeite 4">❄</button>
+        <button class="ornament orn-sapphire" style="top: 73%; left: 34%;" data-id="4" aria-label="Abrir mensagem do enfeite 5">☾</button>
+        <button class="ornament orn-ruby"     style="top: 76%; left: 56%;" data-id="5" aria-label="Abrir mensagem do enfeite 6">∞</button>
+      </div>
+    </section>
+
+    <!-- CONTADOR DE ETERNIDADE -->
+    <section class="eternity-card" aria-label="Contador de eternidade">
+      <div class="eternity-label">Quanto tempo vou te amar</div>
+      <h2 class="eternity-headline">Para sempre (e mais um Natal)</h2>
+
+      <div class="eternity-grid">
+        <div class="eternity-box">
+          <span class="eternity-num" id="eternityYears">1.000</span>
+          <span class="eternity-unit">Anos Prometidos</span>
+        </div>
+        <div class="eternity-box">
+          <span class="eternity-num" id="eternityDays">∞</span>
+          <span class="eternity-unit">Natais Juntos</span>
+        </div>
+        <div class="eternity-box">
+          <span class="eternity-num" id="eternityMinutes">00</span>
+          <span class="eternity-unit">Minutos Agora</span>
+        </div>
+        <div class="eternity-box">
+          <span class="eternity-num" id="eternitySeconds">00</span>
+          <span class="eternity-unit">Segundos Agora</span>
+        </div>
+      </div>
+
+      <button class="btn-add-millennium" id="addMillenniumBtn" type="button">
+        ✨ Prometer +1.000 Anos ao Seu Lado
+      </button>
+      <p class="eternity-note" id="eternityNote">
+        Cada segundo que passa desde que você abriu este presente só confirma a minha certeza.
+      </p>
+    </section>
+
+    <!-- CÁPSULA DO TEMPO / CARTINHA FINAL (ENVELOPE 3D INTERATIVO) -->
+    <section class="capsule-section" aria-label="Cartinha final de Natal">
+      <div class="section-header">
+        <h2>Cápsula do Tempo • Nossa Cartinha</h2>
+        <p>Clique no envelope lacrado abaixo para abrir a minha declaração final de Natal.</p>
+      </div>
+
+      <div class="envelope-stage" id="envelopeStage">
+        <div class="envelope-3d" id="finalEnvelope" role="button" tabindex="0" aria-expanded="false" aria-label="Abrir cartinha final de Natal">
+          <div class="env-back"></div>
+
+          <div class="env-letter">
+            <h3>Feliz Natal, Meu Amor Eterno</h3>
+            <p>
+              Se eu pudesse escolher qualquer lugar do mundo para passar este inverno, eu escolheria exatamente onde estou: dentro do seu abraço.
+            </p>
+            <p>
+              Você é a minha Bella em meio à chuva de Forks, o motivo de o meu coração bater mais forte todos os dias e a única pessoa com quem eu quero colecionar todos os Natais da vida.
+            </p>
+            <p>
+              Que a nossa história continue brilhando como diamante à luz do sol — intensa, leve, divertida e infinita. Obrigado por ser o melhor presente que eu poderia ganhar.
+            </p>
+            <p class="signature">
+              Com todo o meu amor, hoje, amanhã e por mais mil anos. ♥
+            </p>
+          </div>
+
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <div class="env-seal">♥</div>
+        </div>
+
+        <p class="envelope-caption" id="envelopeCaption">
+          Toque no envelope para romper o lacre e ler a carta
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL DAS MENSAGENS DOS ENFEITES
+       ======================================================================== -->
+  <div class="modal-backdrop" id="ornamentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close-x" id="modalCloseX" type="button" aria-label="Fechar mensagem">×</button>
+      <span class="modal-badge" id="modalBadge">Memória de Forks</span>
+      <h3 class="modal-title" id="modalTitle">Título</h3>
+      <div class="modal-divider"></div>
+      <p class="modal-message" id="modalMessage">Mensagem romântica...</p>
+      <button class="modal-btn" id="modalCloseBtn" type="button">Guardar no Coração</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PLAYER DE MÚSICA FLUTUANTE ("A THOUSAND YEARS")
+       ======================================================================== -->
+  <aside class="music-player" aria-label="Player de música A Thousand Years">
+    <!--
+      ARQUIVO DE ÁUDIO ORIGINAL:
+      Coloque o arquivo MP3 da música na mesma pasta deste index.html com o nome exato "a-thousand-years.mp3".
+      Caso o arquivo ainda não esteja presente, o sintetizador Web Audio API abaixo assume automaticamente!
+    -->
+    <audio id="bgMusic" src="a-thousand-years.mp3" preload="metadata" loop></audio>
+
+    <div class="player-top">
+      <button class="player-play-btn" id="playPauseBtn" type="button" aria-label="Tocar ou pausar música">
+        <span id="playIcon">▶</span>
+      </button>
+
+      <div class="player-info">
+        <div class="player-title">A Thousand Years</div>
+        <div class="player-artist">
+          <span>Christina Perri</span>
+          <span class="player-mode-badge" id="audioModeBadge">Pronto</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="player-progress-row">
+      <span id="currentTimeLabel">0:00</span>
+      <div class="progress-bar" id="progressBar" role="slider" aria-label="Progresso da música" tabindex="0">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span id="durationLabel">4:45</span>
+    </div>
+
+    <div class="player-volume-row">
+      <span aria-hidden="true">🔊</span>
+      <input class="volume-slider" id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.65" aria-label="Controle de volume" />
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       JAVASCRIPT COMPLETO (PARTÍCULAS, ÁUDIO + FALLBACK SYNTH, ENFEITES, 3D)
+       ======================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. GERAR LUZES DE NATAL NO TOPO
+         ---------------------------------------------------------------------- */
+      const lightsContainer = document.getElementById('christmasLights');
+      const bulbCount = window.innerWidth < 640 ? 14 : 26;
+      for (let i = 0; i < bulbCount; i++) {
+        const bulb = document.createElement('span');
+        bulb.className = 'bulb';
+        bulb.style.animationDelay = `${(i % 5) * 0.45}s`;
+        lightsContainer.appendChild(bulb);
+      }
+
+      /* ----------------------------------------------------------------------
+         2. CANVAS AMBIENTAL: NEVE SUAVE + MODO NEVASCA + BRILHO DE DIAMANTE
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById('ambientCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      let isBlizzard = false;
+      let isSunlight = false;
+
+      const snowflakes = [];
+      const diamonds = [];
+
+      function createSnowflake(randomY = true) {
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -10,
+          r: Math.random() * 2.8 + 0.9,
+          speedY: Math.random() * 0.9 + 0.4,
+          speedX: (Math.random() - 0.5) * 0.5,
+          opacity: Math.random() * 0.65 + 0.25,
+          drift: Math.random() * Math.PI * 2
+        };
+      }
+
+      function createDiamond() {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: Math.random() * 3.8 + 1.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.045 + 0.02,
+          hue: Math.random() > 0.35 ? '255, 255, 255' : '246, 226, 161'
+        };
+      }
+
+      function initParticles() {
+        snowflakes.length = 0;
+        diamonds.length = 0;
+        const baseSnow = width < 640 ? 65 : 110;
+        for (let i = 0; i < baseSnow; i++) snowflakes.push(createSnowflake(true));
+        for (let i = 0; i < 65; i++) diamonds.push(createDiamond());
+      }
+
+      function drawDiamondStar(x, y, size, alpha, rgb) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = `rgba(${rgb}, ${alpha})`;
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          ctx.rotate(Math.PI / 2);
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(size * 0.22, size * 0.22, 0, size * 1.9);
+          ctx.quadraticCurveTo(-size * 0.22, size * 0.22, 0, 0);
+        }
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animateAmbient() {
+        ctx.clearRect(0, 0, width, height);
+
+        const targetSnowCount = isBlizzard ? (width < 640 ? 170 : 280) : (width < 640 ? 65 : 110);
+        while (snowflakes.length < targetSnowCount) snowflakes.push(createSnowflake(false));
+        if (snowflakes.length > targetSnowCount) snowflakes.length = targetSnowCount;
+
+        // Desenha flocos de neve
+        for (let i = 0; i < snowflakes.length; i++) {
+          const f = snowflakes[i];
+          f.drift += 0.015;
+          const multY = isBlizzard ? 2.8 : 1;
+          const windX = isBlizzard ? 1.45 : 0;
+
+          f.y += f.speedY * multY;
+          f.x += f.speedX + Math.sin(f.drift) * 0.4 + windX;
+
+          if (f.y > height + 10) {
+            f.y = -8;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 10) f.x = -8;
+          if (f.x < -10) f.x = width + 8;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, isBlizzard ? f.r * 1.15 : f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(248, 249, 250, ${f.opacity})`;
+          ctx.fill();
+        }
+
+        // Desenha partículas de diamante cintilando (discretas por padrão, intensas no modo "Brilho ao Sol")
+        const activeDiamonds = isSunlight ? diamonds.length : 14;
+        for (let i = 0; i < activeDiamonds; i++) {
+          const d = diamonds[i];
+          d.phase += isSunlight ? d.speed * 1.4 : d.speed * 0.7;
+          const alpha = (Math.sin(d.phase) + 1) * 0.5 * (isSunlight ? 0.92 : 0.32);
+          if (alpha > 0.05) {
+            drawDiamondStar(d.x, d.y, isSunlight ? d.size * 1.35 : d.size * 0.85, alpha, d.hue);
+          }
+          // Reposiciona suavemente quando apaga completamente
+          if (Math.sin(d.phase) < -0.98) {
+            d.x = Math.random() * width;
+            d.y = Math.random() * height;
+          }
+        }
+
+        requestAnimationFrame(animateAmbient);
+      }
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        initParticles();
+      });
+
+      initParticles();
+      animateAmbient();
+
+      // Controles dos botões mágicos
+      const sunlightBtn = document.getElementById('sunlightBtn');
+      const snowBtn = document.getElementById('snowBtn');
+
+      sunlightBtn.addEventListener('click', () => {
+        isSunlight = !isSunlight;
+        document.body.classList.toggle('sunlight-mode', isSunlight);
+        sunlightBtn.classList.toggle('active', isSunlight);
+        sunlightBtn.innerHTML = isSunlight
+          ? '<span>💎</span><span>Brilho de Diamante: Ativo</span>'
+          : '<span>💎</span><span>Brilho na Luz do Sol</span>';
+      });
+
+      snowBtn.addEventListener('click', () => {
+        isBlizzard = !isBlizzard;
+        snowBtn.classList.toggle('active', isBlizzard);
+        snowBtn.innerHTML = isBlizzard
+          ? '<span>❄️</span><span>Nevasca em Forks: Ativa</span>'
+          : '<span>❄️</span><span>Neve Mágica</span>';
+      });
+
+      /* ----------------------------------------------------------------------
+         3. PLAYER DE ÁUDIO + FALLBACK SINTETIZADOR WEB AUDIO API ("A THOUSAND YEARS")
+         ---------------------------------------------------------------------- */
+      const bgMusic = document.getElementById('bgMusic');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const playIcon = document.getElementById('playIcon');
+      const progressBar = document.getElementById('progressBar');
+      const progressFill = document.getElementById('progressFill');
+      const currentTimeLabel = document.getElementById('currentTimeLabel');
+      const durationLabel = document.getElementById('durationLabel');
+      const volumeSlider = document.getElementById('volumeSlider');
+      const audioModeBadge = document.getElementById('audioModeBadge');
+
+      let isPlaying = false;
+      let useSynthFallback = false;
+      let mp3Failed = false;
+
+      bgMusic.volume = parseFloat(volumeSlider.value);
+
+      bgMusic.addEventListener('error', () => {
+        mp3Failed = true;
+      });
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+
+      /* --- Sintetizador suave em Web Audio API (acordes em 6/8 inspirados em "A Thousand Years") --- */
+      const SynthEngine = {
+        ctx: null,
+        masterGain: null,
+        timerId: null,
+        stepIndex: 0,
+        elapsedSec: 0,
+        loopDurationSec: 38.4, // 96 passos * 0.4s
+        stepMs: 400,
+
+        // Notas em Hz (Bb Maior: Bb, Gm, Eb, F — arpejos doces de caixa de música / piano suave)
+        sequence: [
+          // Compasso 1-2: Bb Maior
+          [116.54, 233.08, 349.23], [293.66], [349.23], [466.16], [349.23], [293.66],
+          [116.54, 349.23, 587.33], [293.66], [349.23], [523.25], [466.16], [349.23],
+          // Compasso 3-4: Gm (Sol menor)
+          [196.00, 293.66, 466.16], [233.08], [293.66], [392.00], [293.66], [233.08],
+          [196.00, 392.00, 587.33], [293.66], [349.23], [523.25], [466.16], [349.23],
+          // Compasso 5-6: Eb Maior
+          [155.56, 233.08, 392.00], [233.08], [311.13], [392.00], [311.13], [233.08],
+          [155.56, 311.13, 466.16], [233.08], [311.13], [440.00], [392.00], [311.13],
+          // Compasso 7-8: F Maior (resolução romântica)
+          [174.61, 261.63, 440.00], [261.63], [349.23], [523.25], [440.00], [349.23],
+          [174.61, 261.63, 466.16], [349.23], [440.00], [349.23], [261.63], [220.00]
+        ],
+
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = parseFloat(volumeSlider.value) * 0.42;
+            this.masterGain.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        },
+
+        playTone(freq, durationSec = 1.45, gainLevel = 0.14) {
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+
+          // Mistura de onda senoidal (suave) e triangular (calor de piano elétrico)
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const env = this.ctx.createGain();
+
+          osc1.type = 'sine';
+          osc2.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq, now);
+          osc2.frequency.setValueAtTime(freq * 2, now);
+
+          const harmonicGain = this.ctx.createGain();
+          harmonicGain.gain.setValueAtTime(0.18, now);
+
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.exponentialRampToValueAtTime(gainLevel, now + 0.045);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+          osc1.connect(env);
+          osc2.connect(harmonicGain);
+          harmonicGain.connect(env);
+          env.connect(this.masterGain);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + durationSec + 0.05);
+          osc2.stop(now + durationSec + 0.05);
+        },
+
+        start() {
+          this.init();
+          if (this.timerId) return;
+          durationLabel.textContent = formatTime(this.loopDurationSec);
+
+          const tick = () => {
+            const notes = this.sequence[this.stepIndex % this.sequence.length];
+            notes.forEach((freq, idx) => {
+              const isChordRoot = idx === 0 && notes.length > 1;
+              this.playTone(freq, isChordRoot ? 2.1 : 1.25, isChordRoot ? 0.15 : 0.11);
+            });
+
+            this.stepIndex = (this.stepIndex + 1) % this.sequence.length;
+            this.elapsedSec = (this.elapsedSec + this.stepMs / 1000) % this.loopDurationSec;
+
+            currentTimeLabel.textContent = formatTime(this.elapsedSec);
+            progressFill.style.width = `${(this.elapsedSec / this.loopDurationSec) * 100}%`;
+          };
+
+          tick();
+          this.timerId = setInterval(tick, this.stepMs);
+        },
+
+        pause() {
+          if (this.timerId) {
+            clearInterval(this.timerId);
+            this.timerId = null;
+          }
+        },
+
+        setVolume(val) {
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.setTargetAtTime(val * 0.42, this.ctx.currentTime, 0.05);
+          }
+        },
+
+        seekPercent(pct) {
+          this.elapsedSec = pct * this.loopDurationSec;
+          this.stepIndex = Math.floor(pct * this.sequence.length) % this.sequence.length;
+          currentTimeLabel.textContent = formatTime(this.elapsedSec);
+          progressFill.style.width = `${pct * 100}%`;
+        }
+      };
+
+      function updatePlayUI(playing) {
+        isPlaying = playing;
+        playIcon.textContent = playing ? '❚❚' : '▶';
+      }
+
+      async function startPlayback() {
+        if (!useSynthFallback && !mp3Failed) {
+          try {
+            await bgMusic.play();
+            audioModeBadge.textContent = 'Faixa Original';
+            updatePlayUI(true);
+            return;
+          } catch (err) {
+            // Se o arquivo local .mp3 não estiver presente, ativa o sintetizador imediatamente
+            useSynthFallback = true;
+          }
+        }
+        useSynthFallback = true;
+        audioModeBadge.textContent = 'Piano Suave';
+        SynthEngine.start();
+        updatePlayUI(true);
+      }
+
+      function pausePlayback() {
+        if (useSynthFallback) {
+          SynthEngine.pause();
+        } else {
+          bgMusic.pause();
+        }
+        updatePlayUI(false);
+      }
+
+      playPauseBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          pausePlayback();
+        } else {
+          startPlayback();
+        }
+      });
+
+      // Atualiza barra de progresso quando o MP3 real estiver tocando
+      bgMusic.addEventListener('loadedmetadata', () => {
+        if (!useSynthFallback && Number.isFinite(bgMusic.duration)) {
+          durationLabel.textContent = formatTime(bgMusic.duration);
+        }
+      });
+
+      bgMusic.addEventListener('timeupdate', () => {
+        if (!useSynthFallback && bgMusic.duration) {
+          const pct = (bgMusic.currentTime / bgMusic.duration) * 100;
+          progressFill.style.width = `${pct}%`;
+          currentTimeLabel.textContent = formatTime(bgMusic.currentTime);
+          durationLabel.textContent = formatTime(bgMusic.duration);
+        }
+      });
+
+      // Clique na barra de progresso para avançar/voltar
+      progressBar.addEventListener('click', (e) => {
+        const rect = progressBar.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        if (useSynthFallback) {
+          SynthEngine.seekPercent(pct);
+        } else if (bgMusic.duration) {
+          bgMusic.currentTime = pct * bgMusic.duration;
+        }
+      });
+
+      // Controle de volume
+      volumeSlider.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        bgMusic.volume = val;
+        SynthEngine.setVolume(val);
+      });
+
+      /* ----------------------------------------------------------------------
+         4. TELA DE BOAS-VINDAS (ABRE O PRESENTE E INICIA A MÚSICA)
+         ---------------------------------------------------------------------- */
+      const welcomeOverlay = document.getElementById('welcomeOverlay');
+      const openGiftBtn = document.getElementById('openGiftBtn');
+      const mainContainer = document.getElementById('mainContainer');
+
+      openGiftBtn.addEventListener('click', () => {
+        welcomeOverlay.classList.add('hidden');
+        document.body.classList.remove('locked');
+        mainContainer.classList.add('visible');
+        startPlayback();
+      });
+
+      /* ----------------------------------------------------------------------
+         5. ÁRVORE INTERATIVA DE FORKS: MENSAGENS DOS 6 ENFEITES
+         ---------------------------------------------------------------------- */
+      const ornamentMessages = [
+        {
+          badge: 'Enfeite 1 • O Encontro em Forks',
+          title: 'Meu Lar Eterno',
+          text: '“Assim como Edward encontrou em Bella a sua única razão para existir em meio às florestas nubladas de Forks, eu encontrei em você o meu lar. Nem mil anos, nem o inverno mais rigoroso, e muito menos qualquer lobão por aí seria capaz de mudar o que sinto. Feliz Natal, meu amor eterno.”'
+        },
+        {
+          badge: 'Enfeite 2 • Pele de Diamante',
+          title: 'O Seu Brilho Único',
+          text: '“Em Forks quase nunca faz sol, mas toda vez que você sorri, o meu mundo inteiro reluz como diamante. Não existe estrela nessa árvore de Natal que consiga competir com a luz que você trouxe para a minha vida.”'
+        },
+        {
+          badge: 'Enfeite 3 • Promessa de Natal',
+          title: 'Escolher Você Todos os Dias',
+          text: '“Minha promessa para este Natal e para todos os próximos é simples: ser o seu porto seguro nos dias de chuva, o seu riso fácil nos dias leves e o seu amor mais fiel em todas as estações.”'
+        },
+        {
+          badge: 'Enfeite 4 • Aviso Para La Push',
+          title: 'Mais Quente Que Um Lobão',
+          text: '“Jacob pode até ter aquela temperatura corporal de lobão de La Push, mas nada nesse planeta aquece o meu coração tão rápido quanto o seu abraço apertado numa noite fria de dezembro.”'
+        },
+        {
+          badge: 'Enfeite 5 • Nosso Refúgio',
+          title: 'Nosso Pequeno Infinito',
+          text: '“Gosto de pensar que cada memória que construímos juntos é como um enfeite pendurado na nossa história. Das conversas bobas de madrugada aos planos malucos para o futuro, tudo fica perfeito quando é com você.”'
+        },
+        {
+          badge: 'Enfeite 6 • A Thousand Years',
+          title: 'Por Mais Mil Anos',
+          text: '“Eu te amei antes mesmo de saber que te procurava, te amo em cada batida do meu coração hoje, e prometo continuar te amando por mais mil anos — e depois, por mais mil Natais.”'
+        }
+      ];
+
+      const modal = document.getElementById('ornamentModal');
+      const modalBadge = document.getElementById('modalBadge');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalMessage = document.getElementById('modalMessage');
+      const modalCloseX = document.getElementById('modalCloseX');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const progressText = document.getElementById('ornamentProgress');
+      const ornaments = document.querySelectorAll('.ornament');
+      const discoveredSet = new Set();
+
+      function openOrnamentModal(index, buttonEl) {
+        const data = ornamentMessages[index];
+        if (!data) return;
+
+        modalBadge.textContent = data.badge;
+        modalTitle.textContent = data.title;
+        modalMessage.textContent = data.text;
+        modal.classList.add('active');
+
+        // Ilumina o enfeite permanentemente
+        buttonEl.classList.add('illuminated');
+        discoveredSet.add(index);
+
+        const count = discoveredSet.size;
+        if (count === ornamentMessages.length) {
+          progressText.textContent = '✨ Todos os 6 enfeites iluminados — A árvore de Forks brilha por nós!';
+          progressText.classList.add('completed');
+        } else {
+          progressText.textContent = `✨ ${count} de ${ornamentMessages.length} enfeites iluminados`;
+        }
+      }
+
+      function closeOrnamentModal() {
+        modal.classList.remove('active');
+      }
+
+      ornaments.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.getAttribute('data-id'), 10);
+          openOrnamentModal(id, btn);
+        });
+      });
+
+      modalCloseX.addEventListener('click', closeOrnamentModal);
+      modalCloseBtn.addEventListener('click', closeOrnamentModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeOrnamentModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          closeOrnamentModal();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         6. CONTADOR DE ETERNIDADE INTERATIVO
+         ---------------------------------------------------------------------- */
+      const eternityYearsEl = document.getElementById('eternityYears');
+      const eternityMinutesEl = document.getElementById('eternityMinutes');
+      const eternitySecondsEl = document.getElementById('eternitySeconds');
+      const addMillenniumBtn = document.getElementById('addMillenniumBtn');
+      const eternityNote = document.getElementById('eternityNote');
+
+      let promisedYears = 1000;
+      const startTimestamp = Date.now();
+
+      setInterval(() => {
+        const diffSec = Math.floor((Date.now() - startTimestamp) / 1000);
+        const mins = Math.floor(diffSec / 60);
+        const secs = diffSec % 60;
+        eternityMinutesEl.textContent = String(mins).padStart(2, '0');
+        eternitySecondsEl.textContent = String(secs).padStart(2, '0');
+      }, 1000);
+
+      const millenniumQuotes = [
+        'Mais mil anos garantidos — e ainda vai parecer pouco tempo ao seu lado.',
+        'Nem toda a eternidade de Forks daria conta de tudo o que sinto por você.',
+        'Promessa renovada! Nosso amor oficialmente não tem prazo de validade.',
+        'Mais mil Natais de mãos dadas, com direito a chocolate quente e neve.'
+      ];
+      let quoteIdx = 0;
+
+      addMillenniumBtn.addEventListener('click', () => {
+        promisedYears += 1000;
+        eternityYearsEl.textContent = promisedYears.toLocaleString('pt-BR');
+        eternityNote.textContent = millenniumQuotes[quoteIdx % millenniumQuotes.length];
+        quoteIdx++;
+
+        // Pequeno pulso visual no número
+        eternityYearsEl.style.transform = 'scale(1.18)';
+        eternityYearsEl.style.transition = 'transform 0.25s ease';
+        setTimeout(() => {
+          eternityYearsEl.style.transform = 'scale(1)';
+        }, 260);
+      });
+
+      /* ----------------------------------------------------------------------
+         7. CÁPSULA DO TEMPO: ANIMAÇÃO 3D DO ENVELOPE FINAL
+         ---------------------------------------------------------------------- */
+      const finalEnvelope = document.getElementById('finalEnvelope');
+      const envelopeStage = document.getElementById('envelopeStage');
+      const envelopeCaption = document.getElementById('envelopeCaption');
+
+      function toggleFinalEnvelope() {
+        const isOpen = finalEnvelope.classList.toggle('open');
+        envelopeStage.classList.toggle('open', isOpen);
+        finalEnvelope.setAttribute('aria-expanded', String(isOpen));
+        envelopeCaption.textContent = isOpen
+          ? 'Toque novamente para guardar a cartinha no envelope'
+          : 'Toque no envelope para romper o lacre e ler a carta';
+      }
+
+      finalEnvelope.addEventListener('click', toggleFinalEnvelope);
+      finalEnvelope.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFinalEnvelope();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
